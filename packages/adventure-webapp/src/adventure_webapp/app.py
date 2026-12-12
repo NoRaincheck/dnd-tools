@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from .campaign_api import router as campaign_router
 from .engine import AdventureEngine
 from .scenes import SCENE_TEMPLATES
 
@@ -16,6 +17,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(title="Adventure Webapp — Single Scene", version="0.1.0")
 engine = AdventureEngine()
+app.include_router(campaign_router)
 
 
 @app.get("/health")
@@ -51,6 +53,7 @@ def create_game(payload: dict[str, Any]) -> dict[str, Any]:
             actor=actor,
             seed=seed_i,
             segments=segs_i,
+            mission_flavor=payload.get("mission_flavor"),
             oracle_mode=str(payload.get("oracle_mode") or ("tce" if template_id == "goblin-gangsters" else "template")),
         )
     except Exception as e:

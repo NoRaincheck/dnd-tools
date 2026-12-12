@@ -50,6 +50,7 @@ class Turn:
     resolved_via: str | None = None
     tce: list[str] = field(default_factory=list)
     choice_descriptions: dict[str, str] = field(default_factory=dict)
+    known_features: list[dict[str, str]] = field(default_factory=list)
 
     def lonelog_lines(self, actor: str) -> list[str]:
         """Render this turn as Lonelog (https://lonelog.org/) lines."""
@@ -161,7 +162,10 @@ class AdventureEngine:
         segments: int | None = None,
         bundle_root: Any | None = None,
         oracle_mode: str = "template",
+        mission_flavor: dict[str, Any] | None = None,
     ) -> Game:
+        if mission_flavor is not None and (template_id != "goblin-gangsters" or oracle_mode != "tce"):
+            raise ValueError("mission flavor requires goblin-gangsters and the tce oracle")
         if oracle_mode not in {"template", "tce"}:
             raise ValueError("oracle_mode must be template or tce")
         if template_id == "goblin-gangsters" and oracle_mode != "tce":
@@ -202,7 +206,9 @@ class AdventureEngine:
         )
         oracle = None
         if oracle_mode == "tce":
-            oracle = create_oracle(template_id, seed_v, actor, scene.objective, scene.location, scene.threat)
+            oracle = create_oracle(
+                template_id, seed_v, actor, scene.objective, scene.location, scene.threat, mission_flavor
+            )
             if template_id == "goblin-gangsters":
                 scene.objective = str(oracle.setup["objective"])
                 scene.location = str(oracle.setup["location"])
@@ -278,6 +284,7 @@ class AdventureEngine:
             position=str(ch.get("position", "risky")),
             effect=str(ch.get("effect", "standard")),
             choice_descriptions=ch.get("descriptions", {}),
+            known_features=ch.get("known_features", []),
         )
         # persist as pending
         game.turns.append(turn)
@@ -373,8 +380,12 @@ class AdventureEngine:
             except Exception as e:
                 raise ValueError(str(e)) from e
             clk = _pick_clock(game.fstate, game.scene)
-            clock_name = clk.name if clk else None
+            preparation = bool(game.oracle and game.oracle.is_preparation(pick_text))
+            clock_name = clk.name if clk and not preparation else None
             roll = game.fstate.action_roll(game.actor, clock=clock_name)
+            if preparation and roll.get("valid", True):
+                roll["ticks"] = 0
+                roll["progress_reason"] = "Preparation does not complete the objective."
         if not roll.get("valid", True):
             # surface gate error
             roll = {"valid": False, "reason": roll.get("reason", "gate failed")}

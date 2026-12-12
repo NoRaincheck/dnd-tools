@@ -16,6 +16,18 @@ from fused.tce import APPROACHES, World, parse
 from kanren import membero, run, var
 
 from adventure_webapp import ambush
+from adventure_webapp.response_effects import (
+    establish_outcome_effect,
+    features_satisfy,
+    known_features,
+    setup_feature_facts,
+    validate_challenge_override,
+    validate_feature_requirement,
+    validate_outcome_effect,
+    validate_response,
+    validate_setup_features,
+)
+from adventure_webapp.tables import draw_tables, inherit_flavor, validate_twists
 
 # Six faces of the four assignment tables in the supplied Goblin Gangsters PDF.
 # Entries are intentionally short paraphrases; table order preserves face numbers.
@@ -51,6 +63,38 @@ MISSION_COMPLICATIONS = (
     "meddling kids",
     "a dragon",
 )
+MISSION_RESPONSES = (
+    {
+        "attempt": "The hero tries to evade the rival criminals.",
+        "success": "The hero evades the rivals for now.",
+        "failure": "The rivals remain an immediate obstacle.",
+    },
+    {
+        "attempt": "The hero tries to lose the journalist.",
+        "success": "The hero loses the journalist for now.",
+        "failure": "The journalist remains on the hero's trail.",
+    },
+    {
+        "attempt": "The hero tries to avoid the police.",
+        "success": "The hero avoids the police for now.",
+        "failure": "The police remain an immediate obstacle.",
+    },
+    {
+        "attempt": "The hero seeks protection from the natural disaster.",
+        "success": "The hero finds protection from the immediate danger.",
+        "failure": "The hero does not find protection from the immediate danger.",
+    },
+    {
+        "attempt": "The hero tries to divert the meddling kids.",
+        "success": "The hero diverts the kids for now.",
+        "failure": "The kids remain involved in the situation.",
+    },
+    {
+        "attempt": "The hero tries to avoid the dragon.",
+        "success": "The hero avoids the dragon for now.",
+        "failure": "The dragon remains an immediate danger.",
+    },
+)
 
 
 # Resolve each table cell's two alternatives using the target's broad type.
@@ -81,6 +125,97 @@ def interpret_action(action_index: int, target_index: int) -> str:
     if len(matches) != 1:
         raise ValueError("mission action has no unique interpretation for this target type")
     return str(matches[0])
+
+
+def _default_mission_flavor() -> dict[str, Any]:
+    return {
+        "targets": [{"text": text, "type": kind} for text, kind in zip(MISSION_TARGETS, TARGET_TYPES, strict=True)],
+        "places": list(MISSION_PLACES),
+        "complications": list(MISSION_COMPLICATIONS),
+        "responses": deepcopy(list(MISSION_RESPONSES)),
+    }
+
+
+def validate_mission_flavor(data: dict[str, Any]) -> dict[str, Any]:
+    """Validate six target entries and six place and complication prompts."""
+    required = {"targets", "places", "complications"}
+    if isinstance(data, dict) and "extends" in data:
+        data = inherit_flavor(data, _default_mission_flavor(), "complications")
+    if (
+        not isinstance(data, dict)
+        or not required <= set(data)
+        or set(data) - required - {"actions", "interactions", "responses", "twists", "initial_features"}
+    ):
+        raise ValueError(
+            "mission flavor requires targets, places, and complications; actions, interactions, and responses are optional"
+        )
+    result = deepcopy(data)
+    if "initial_features" in result:
+        validate_setup_features(result["initial_features"])
+    if "twists" in result:
+        validate_twists(result["twists"])
+    if "actions" in result:
+        actions = result["actions"]
+        if not isinstance(actions, list) or len(actions) != 6:
+            raise ValueError("actions must contain six entries")
+        for action in actions:
+            if not isinstance(action, dict) or set(action) != {"text", "verbs"}:
+                raise ValueError("each action requires text and verbs")
+            verbs = action["verbs"]
+            if not isinstance(action["text"], str) or not action["text"].strip():
+                raise ValueError("action text must be nonempty")
+            if not isinstance(verbs, dict) or set(verbs) != set(_TYPES):
+                raise ValueError("action verbs must cover information, person, and goods")
+            if any(not isinstance(verb, str) or not verb.strip() for verb in verbs.values()):
+                raise ValueError("action verbs must be nonempty strings")
+    for key in ("targets", "places", "complications"):
+        if not isinstance(result[key], list) or len(result[key]) != 6:
+            raise ValueError(f"{key} must contain six entries")
+    for target in result["targets"]:
+        if not isinstance(target, dict) or set(target) != {"text", "type"}:
+            raise ValueError("each target requires text and type")
+        if not isinstance(target["text"], str) or not target["text"].strip() or target["type"] not in _TYPES:
+            raise ValueError("target text must be nonempty and type must be information, person, or goods")
+    for key in ("places", "complications"):
+        if any(not isinstance(item, str) or not item.strip() for item in result[key]):
+            raise ValueError(f"{key} entries must be nonempty strings")
+    if "responses" in result:
+        responses = result["responses"]
+        if not isinstance(responses, list) or len(responses) != 6:
+            raise ValueError("responses must contain six entries")
+        for response in responses:
+            validate_response(response)
+    interactions = result.get("interactions", {})
+    if not isinstance(interactions, dict) or set(interactions) - {"lead", "obstacle", "mission"}:
+        raise ValueError("interactions must map supported stage names to approaches")
+    for stage, entries in interactions.items():
+        if not isinstance(entries, list) or len(entries) < 3:
+            raise ValueError(f"{stage} requires at least three interactions")
+        methods = []
+        for entry in entries:
+            if (
+                not isinstance(entry, dict)
+                or not {"method", "description"} <= set(entry)
+                or set(entry) - {"method", "description", "requires", "effect", "challenge", "prefer_when_available"}
+            ):
+                raise ValueError("each interaction requires method and description")
+            method, description = entry["method"], entry["description"]
+            if not isinstance(method, str) or method not in APPROACHES[stage] or method in methods:
+                raise ValueError(f"unsupported or duplicate method for {stage}")
+            if not isinstance(description, str) or not description.strip():
+                raise ValueError("interaction description must be nonempty")
+            if "prefer_when_available" in entry and not isinstance(entry["prefer_when_available"], bool):
+                raise ValueError("prefer_when_available must be boolean")
+            if "requires" in entry:
+                validate_feature_requirement(entry["requires"])
+            if "effect" in entry:
+                validate_outcome_effect(entry["effect"], allow_partial=True)
+            if "challenge" in entry:
+                validate_challenge_override(entry["challenge"])
+            methods.append(method)
+        if sum("requires" not in entry for entry in entries) < 3:
+            raise ValueError(f"{stage} requires at least three unconditional interactions")
+    return result
 
 
 @dataclass(frozen=True)
@@ -115,7 +250,32 @@ class ControlledOracle:
         stage = self.stages[index]
         failures = self.world.entities[stage.entity]["failures"]
         assert isinstance(failures, int)
-        methods = [stage.methods[(failures + offset) % len(stage.methods)] for offset in range(3)]
+        prepared = (
+            int(self.world.entities.get("preparation", {}).get("status") == "ready") if stage.entity == "mission" else 0
+        )
+        configured = self.setup.get("flavor", {}).get("interactions", {}).get(stage.entity, [])
+        requirements = {entry["method"]: entry["requires"] for entry in configured if "requires" in entry}
+        allowed = [
+            method
+            for method in stage.methods
+            if method not in requirements or features_satisfy(requirements[method], self.world.entities)
+        ]
+        methods = [allowed[(failures + prepared + offset) % len(allowed)] for offset in range(3)]
+        if failures == 0 and not prepared:
+            preferred = next(
+                (
+                    entry["method"]
+                    for entry in configured
+                    if entry.get("prefer_when_available") and entry["method"] in allowed
+                ),
+                None,
+            )
+            if preferred is not None:
+                if preferred in methods:
+                    index = methods.index(preferred)
+                    methods[0], methods[index] = methods[index], methods[0]
+                else:
+                    methods[0] = preferred
         return {
             category: f"The hero attempts the {stage.entity} using the {method}."
             for category, method in zip(("obvious", "option", "odd"), methods, strict=True)
@@ -168,18 +328,32 @@ class ControlledOracle:
         )
         failures = self.world.entities[self.stages[index].entity]["failures"]
         assert isinstance(failures, int)
-        descriptions_by_category = {
-            category: descriptions[index][(failures + offset) % len(descriptions[index])]
-            for offset, category in enumerate(("obvious", "option", "odd"))
-        }
+        stage = self.stages[index]
+        configured = self.setup.get("flavor", {}).get("interactions", {}).get(stage.entity, [])
+        configured_descriptions = {item["method"]: item["description"] for item in configured}
+        descriptions_by_category = {}
+        for category, command in commands.items():
+            method = parse(command)[0].key
+            fallback = descriptions[index][APPROACHES[stage.entity].index(method)]
+            description = configured_descriptions.get(method, fallback)
+            for key, value in (("{objective}", objective), ("{location}", location), ("{threat}", threat)):
+                description = description.replace(key, str(value))
+            descriptions_by_category[category] = description
         situation = situations[index] + (f" Failed attempts: {failures}." if failures else "")
         return {
             "situation": situation,
             "position": "risky",
             "effect": "standard",
             "descriptions": descriptions_by_category,
+            "known_features": known_features(self.world.entities),
             **commands,
         }
+
+    def is_preparation(self, command: str) -> bool:
+        """A plan or equipment preparation is not an attempt to finish the objective."""
+        self.validate_pick(command)
+        statement = parse(command)[0]
+        return self.stages[self.stage_index].entity == "mission" and statement.key == "preparation"
 
     def validate_pick(self, command: str) -> None:
         if command not in self._commands().values():
@@ -202,12 +376,24 @@ class ControlledOracle:
             return lines
         stage = self.stages[self.stage_index]
         lines = [command]
+        method = parse(command)[0].key
+        entry = self.interaction_config(stage.entity, method)
+        effect = entry.get("effect", {})
+        if outcome in effect:
+            entity = f"feature_interaction_{stage.entity}_{method}"
+            lines.extend(
+                establish_outcome_effect(
+                    effect, outcome, entity, self.world.entities, source=f"journal:{len(self.journal) + 1}"
+                )
+            )
         # The first two stages advance only on progress; the final stage stays
         # open until the authoritative progress clock is actually complete.
         if outcome == "failure":
             failures = self.world.entities[stage.entity]["failures"]
             assert isinstance(failures, int)
             lines.append(f"The {stage.entity} has failures {failures + 1}.")
+        elif self.is_preparation(command):
+            lines.append('The preparation has status "ready".')
         elif self.stage_index < len(self.stages) - 1 or clock_completed:
             lines.append(f'The {stage.entity} has status "resolved".')
             if self.stage_index + 1 < len(self.stages):
@@ -217,6 +403,10 @@ class ControlledOracle:
         self.world.execute(statements)
         self.journal.extend(lines)
         return lines
+
+    def interaction_config(self, stage: str, method: str) -> dict[str, Any]:
+        configured = self.setup.get("flavor", {}).get("interactions", {}).get(stage, [])
+        return next((item for item in configured if item["method"] == method), {})
 
     def export(self) -> dict[str, Any]:
         return {
@@ -229,17 +419,43 @@ class ControlledOracle:
 
 
 def create_oracle(
-    template_id: str, seed: int, actor: str, objective: str, location: str, threat: str
+    template_id: str,
+    seed: int,
+    actor: str,
+    objective: str,
+    location: str,
+    threat: str,
+    mission_flavor: dict[str, Any] | None = None,
 ) -> ControlledOracle:
     setup: dict[str, Any] = {"template": template_id, "seed": seed}
+    if mission_flavor is not None and template_id != "goblin-gangsters":
+        raise ValueError("mission flavor requires goblin-gangsters")
     if template_id == "goblin-gangsters":
+        flavor = validate_mission_flavor(mission_flavor) if mission_flavor is not None else _default_mission_flavor()
+        actions = flavor.get(
+            "actions",
+            [
+                {"text": text, "verbs": dict(zip(_TYPES, verbs, strict=True))}
+                for text, verbs in zip(MISSION_ACTIONS, ACTION_VERBS, strict=True)
+            ],
+        )
         rng = random.Random(seed)
-        faces = [rng.randrange(6) for _ in range(4)]
-        action = MISSION_ACTIONS[faces[0]]
-        target = MISSION_TARGETS[faces[1]]
-        location = MISSION_PLACES[faces[2]]
-        threat = MISSION_COMPLICATIONS[faces[3]]
-        verb = interpret_action(faces[0], faces[1])
+        draws = draw_tables(
+            rng,
+            {
+                "action": tuple(item["text"] for item in actions),
+                "target": tuple(item["text"] for item in flavor["targets"]),
+                "place": flavor["places"],
+                "complication": flavor["complications"],
+            },
+        )
+        faces = [result.face - 1 for result in draws.values()]
+        action = actions[faces[0]]["text"]
+        target = flavor["targets"][faces[1]]["text"]
+        target_type = flavor["targets"][faces[1]]["type"]
+        location = flavor["places"][faces[2]]
+        threat = flavor["complications"][faces[3]]
+        verb = actions[faces[0]]["verbs"][target_type]
         objective = f"{verb} {target}"
         setup.update(
             {
@@ -247,7 +463,8 @@ def create_oracle(
                 "action": action,
                 "verb": verb,
                 "objective": objective,
-                "target_type": TARGET_TYPES[faces[1]],
+                "target_type": target_type,
+                "flavor": flavor,
                 "target": target,
                 "location": location,
                 "complication": threat,
@@ -258,6 +475,14 @@ def create_oracle(
         Stage("obstacle", "Approach the objective", APPROACHES["obstacle"]),
         Stage("mission", "Complete the objective", APPROACHES["mission"]),
     )
+    if template_id == "goblin-gangsters":
+        configured = flavor.get("interactions", {})
+        stages = tuple(
+            Stage(stage.entity, stage.title, tuple(entry["method"] for entry in configured[stage.entity]))
+            if stage.entity in configured
+            else stage
+            for stage in stages
+        )
     if template_id == "goblin-ambush":
         stages = (Stage("combat", "Fight the raiders", APPROACHES["combat"]),)
     names = {"lead": location, "obstacle": threat, "mission": objective, "combat": threat}
@@ -278,6 +503,8 @@ def create_oracle(
         )
     if template_id == "goblin-ambush":
         sentences.extend(ambush.initial_facts(location))
+    if template_id == "goblin-gangsters":
+        sentences.extend(setup_feature_facts(flavor.get("initial_features", []), "mission", location))
     initial = " ".join(sentences)
     world = World()
     world.execute(parse(initial))

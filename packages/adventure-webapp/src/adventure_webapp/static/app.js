@@ -12,11 +12,15 @@ async function fetchJSON(url, opts) {
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = {raw:text}; }
-  if (!res.ok) throw new Error((data && data.detail) || res.statusText);
+  if (!res.ok) {
+    const detail = data && data.detail;
+    const message = Array.isArray(detail) ? detail.map(item=>item.msg || "Invalid input").join("; ") : detail;
+    throw new Error(message || res.statusText);
+  }
   return data;
 }
 
-function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function esc(s){ return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 function outcomePill(outcome){
   const cls = outcome==="success"?"success": outcome==="critical"?"critical": outcome==="partial"?"partial": outcome==="failure"?"failure":"";
@@ -65,6 +69,124 @@ async function startScene(){
   } finally { btn.disabled=false; btn.textContent="Start scene"; }
 }
 
+function renderKnownFeatures(features){
+  if(!Array.isArray(features) || !features.length) return "";
+  return `<div class="small muted">Known: ${features.map(f=>`${esc(f.name)} (${esc(f.status)})`).join(" · ")}</div>`;
+}
+
+function renderCampaign(record, kind){
+  const resultLabels = {completed:"Mission completed", escaped:"Escaped", eliminated:"The hero was eliminated", overcome_in_combat:"The hero was overcome in combat", dead_in_escape:"The hero died during the escape", turn_limit:"Turn limit reached", combat_round_limit:"Combat round limit reached"};
+  const rows = [];
+  if(kind === "goblin-gangsters"){
+    const assignment = record.assignment || {};
+    rows.push(`<div class="turn"><b>Assignment:</b> ${esc(assignment.objective)} · ${esc(assignment.location)} · ${esc(assignment.complication)}</div>`);
+    (record.turns || []).forEach(turn=>{
+      const description = (turn.descriptions || {})[turn.picked] || turn.command;
+      const roll = turn.roll || {};
+      const effect = turn.narrative_effect;
+      rows.push(`<div class="turn"><div class="small muted">${esc(turn.stage)}</div>${renderKnownFeatures(turn.known_features)}<div>${esc(description)}</div><div class="small">${esc(roll.critical_failure ? "critical failure" : roll.successes > 1 ? "exceptional success" : turn.outcome)} · dice ${esc((roll.dice || []).join(", "))}${roll.resolve_lost ? ` · resolve lost ${esc(roll.resolve_lost)}` : ""}</div>${turn.response_text ? `<div>${esc(turn.response_text)}</div>` : ""}${effect ? `<div class="small">${esc(effect.type)}: ${esc(effect.name)}</div>` : ""}</div>`);
+    });
+    if(record.twist){
+      rows.push(`<div class="turn">Twist dice: ${esc((record.twist.faces || []).join(", "))}.${record.twist.prompt ? ` ${esc(record.twist.prompt)}` : ""}</div>`);
+    }
+  } else {
+    (record.events || []).forEach(event=>{
+      if(event.type === "incident"){
+        const t = event.tables || {};
+        rows.push(`<div class="turn"><b>Incident ${esc(event.scene)}:</b> ${esc((t.situation || {}).value)} · ${esc((t.location || {}).value)} · ${esc((t.complication || {}).value)}${renderKnownFeatures(event.known_features)}${(event.active_complications || []).length ? `<div class="small muted">Unresolved complications: ${event.active_complications.map(c=>esc(c.name)).join(" · ")}</div>` : ""}</div>`);
+      } else if(event.type === "encounter"){
+        rows.push(`<div class="turn">${esc(event.description)}</div>`);
+      } else if(event.type === "response_offer"){
+        rows.push(`<div class="turn">${esc(event.description)}<div class="small muted">Difficulty ${esc(event.base_difficulty)} · ${event.dangerous ? "dangerous" : "not dangerous"}</div></div>`);
+      } else if(event.type === "return"){
+        rows.push(`<div class="turn">The hero returns with ${esc(event.resolve)} resolve.</div>`);
+      } else if(event.type === "challenge"){
+        const outcome = event.critical_failure ? "critical failure" : event.successes > 1 ? "exceptional success" : event.successes ? "success" : "failure";
+        rows.push(`<div class="turn"><b>${esc(event.name)}</b> · ${esc(outcome)} · dice ${esc((event.dice || []).join(", "))}${event.resolve_lost ? ` · resolve lost ${esc(event.resolve_lost)}` : ""}<div>${esc(event.outcome_text)}</div>${renderKnownFeatures(event.known_features)}${event.narrative_effect ? `<div class="small">${esc(event.narrative_effect.type)}: ${esc(event.narrative_effect.name)}</div>` : ""}</div>`);
+      } else if(event.type === "epilogue"){
+        rows.push(`<div class="turn">${event.truck_keys ? "The survivor finds the truck keys." : "The hero did not escape."} Horde effort remaining: ${esc(event.horde_effort)}. Twist dice: ${esc((event.twist_faces || []).join(", "))}.${event.twist_prompt ? ` ${esc(event.twist_prompt)}` : ""}${renderKnownFeatures(event.known_features)}</div>`);
+      }
+    });
+  }
+  $("campaign-result").innerHTML = `<h3>${esc(resultLabels[record.result] || record.result)}</h3>${rows.join("")}`;
+}
+
+async function loadCampaignMethods(){
+  try {
+    const groups = await fetchJSON("/api/campaigns/goblin-gangsters/methods");
+    const methods = [...new Set(Object.values(groups).flat())];
+    for(const id of ["campaign-matching", "campaign-outside", "campaign-dangerous"]){
+      const select = $(id);
+      select.innerHTML = "";
+      methods.forEach(method=>{
+        const option = document.createElement("option");
+        option.value = method;
+        option.textContent = method.replaceAll("_", " ");
+        select.appendChild(option);
+      });
+    }
+    $("campaign-method-error").textContent = "";
+  } catch(error) {
+    $("campaign-method-error").textContent = `Could not load action rulings: ${error.message}`;
+  }
+}
+
+async function loadWinterChallenges(){
+  try {
+    const challenges = await fetchJSON("/api/campaigns/dead-of-winter/challenges");
+    const select = $("winter-outside");
+    select.innerHTML = "";
+    challenges.forEach(name=>{
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+    $("winter-challenge-error").textContent = "";
+  } catch(error) {
+    $("winter-challenge-error").textContent = `Could not load challenges: ${error.message}`;
+  }
+}
+
+async function runCampaign(){
+  const kind = $("campaign-kind").value;
+  const seedText = $("campaign-seed").value;
+  const seed = seedText === "" ? 42 : Number(seedText);
+  const name = $("campaign-name").value.trim();
+  const character = {trait: $("campaign-trait").value};
+  if(name) character.name = name;
+  if(kind === "dead-of-winter") character.style = $("campaign-style").value;
+  const options = {address_complications: $("campaign-complications").checked, spend_benefits: $("campaign-benefits").checked};
+  if(kind === "dead-of-winter"){
+    options.outside_challenges = Array.from($("winter-outside").selectedOptions, option=>option.value);
+  }
+  if(kind === "goblin-gangsters"){
+    const selected = id => Array.from($(id).selectedOptions, option=>option.value);
+    options.difficulty = Number($("campaign-difficulty").value);
+    options.matching_methods = selected("campaign-matching");
+    options.outside_concept = selected("campaign-outside");
+    options.dangerous_methods = selected("campaign-dangerous");
+  }
+  const file = $("campaign-flavor").files[0];
+  const button = $("btn-campaign");
+  $("campaign-error").textContent = "";
+  $("campaign-result").innerHTML = "";
+  button.disabled = true;
+  button.textContent = "Running…";
+  try {
+    if(!Number.isSafeInteger(seed)) throw new Error("Enter a whole-number seed.");
+    const body = {seed, character, options};
+    if(file) body.flavor = JSON.parse(await file.text());
+    const result = await fetchJSON(`/api/campaigns/${kind}/auto`, {method:"POST", body:JSON.stringify(body)});
+    renderCampaign(result, kind);
+  } catch(error) {
+    $("campaign-error").textContent = `Could not run the campaign: ${error.message}`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Run campaign";
+  }
+}
+
 function renderGame(g){
   lastGame = g;
   const clock = g.clock || {ticks:0, segments:6, completed:false};
@@ -99,6 +221,10 @@ function renderTurnArea(g){
   }
   const choices = pending.choices||{};
   const showRolls = $("show-rolls").checked;
+  const features = Array.isArray(pending.known_features) ? pending.known_features : [];
+  const featureContext = features.length
+    ? `<div class="small" style="margin:8px 0"><b>Known features:</b> ${features.map(f=>`${esc(f.name)} (${esc(f.status)})`).join(" · ")}</div>`
+    : "";
   // Build 3 cards
   const cards = ["obvious","option","odd"].map(cat=>{
     const txt = choices[cat]||"";
@@ -115,6 +241,7 @@ function renderTurnArea(g){
     <div class="turn pending">
       <div class="small muted">Beat ${pending.beat_idx+1}: ${esc(pending.beat_title)} · seq ${pending.seq}</div>
       <div style="font-weight:700;margin:4px 0">${esc(pending.situation)}</div>
+      ${featureContext}
       <div class="choice-grid">${cards}</div>
       <div class="small muted">${lastGame && lastGame.clock && lastGame.clock.kind === "effort" ? "Pick an action. Roll two dice; each success removes one enemy effort. Failure costs resolve." : "Pick an action to roll for the outcome."} ${showRolls?"Outcome and progress appear in Story.":""}</div>
       <div class="controls" style="margin-top:10px">
@@ -297,6 +424,16 @@ function scheduleAuto(){
 }
 function stopAuto(){ if(autoTimer){ clearTimeout(autoTimer); autoTimer=null; } }
 
+$("btn-campaign").addEventListener("click", runCampaign);
+$("campaign-kind").addEventListener("change", ()=>{
+  const winter = $("campaign-kind").value === "dead-of-winter";
+  $("campaign-style-label").style.display = winter ? "" : "none";
+  $("campaign-rulings").style.display = winter ? "none" : "";
+  $("winter-rulings").style.display = winter ? "" : "none";
+  $("campaign-help").textContent = winter
+    ? "The chosen trait and style affect the Dead of Winter dice pool."
+    : "The Goblin trait is recorded. Use action rulings to identify where the trait, concept, and danger apply.";
+});
 $("btn-start").addEventListener("click", startScene);
 $("btn-restart").addEventListener("click", ()=>{ stopAuto(); gameId=null; lastGame=null; $("play").style.display="none"; $("story-sec").style.display="none"; $("debug").style.display="none"; $("turn-area").innerHTML=""; $("story").innerHTML=""; });
 $("auto").addEventListener("change", ()=>{ if($("auto").checked) scheduleAuto(); else stopAuto(); });
@@ -341,3 +478,5 @@ document.querySelectorAll("[data-debugview]").forEach(b=>{
 
 // init
 loadTemplates();
+loadCampaignMethods();
+loadWinterChallenges();

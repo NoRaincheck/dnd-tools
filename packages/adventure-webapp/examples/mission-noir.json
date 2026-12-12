@@ -1,0 +1,192 @@
+{
+  "targets": [
+    {
+      "text": "a stolen ledger",
+      "type": "information"
+    },
+    {
+      "text": "a missing courier",
+      "type": "person"
+    },
+    {
+      "text": "a corrupt official",
+      "type": "person"
+    },
+    {
+      "text": "a witness",
+      "type": "person"
+    },
+    {
+      "text": "an undercover detective",
+      "type": "person"
+    },
+    {
+      "text": "a shipment of jewels",
+      "type": "goods"
+    }
+  ],
+  "places": [
+    "a railway station",
+    "a jazz club",
+    "a fairground",
+    "a bank",
+    "a newspaper office",
+    "a warehouse"
+  ],
+  "complications": [
+    "a rival gang",
+    "an investigative reporter",
+    "the police",
+    "a citywide blackout",
+    "curious bystanders",
+    "a dangerous enforcer"
+  ],
+  "interactions": {
+    "lead": [
+      {
+        "method": "records",
+        "description": "Search the newspaper files for a lead on {objective}.",
+        "effect": {
+          "name": "a relevant newspaper file",
+          "success": "identified",
+          "failure": "not identified",
+          "critical": "identified",
+          "visibility": "known"
+        }
+      },
+      {
+        "method": "contacts",
+        "description": "Ask a contact at {location} about {objective}."
+      },
+      {
+        "method": "surveillance",
+        "description": "Watch {location} for a lead on {objective}."
+      }
+    ],
+    "mission": [
+      {
+        "method": "direct_action",
+        "description": "Attempt to {objective} directly."
+      },
+      {
+        "method": "deception",
+        "description": "Use a cover story while attempting to {objective}."
+      },
+      {
+        "method": "preparation",
+        "description": "Prepare equipment or a plan before attempting to {objective}."
+      },
+      {
+        "method": "diversion",
+        "description": "Use the discovered route during a diversion while attempting to {objective}.",
+        "requires": {
+          "feature": "a route through the blackout",
+          "status": "found"
+        }
+      },
+      {
+        "method": "teamwork",
+        "prefer_when_available": true,
+        "description": "Ask an ally to use the identified newspaper file while attempting to {objective}.",
+        "requires": {
+          "feature": "a relevant newspaper file",
+          "status": "identified"
+        }
+      }
+    ]
+  },
+  "responses": [
+    {
+      "attempt": "Look for a route around the rival gang.",
+      "success": "The hero gets past the rival gang.",
+      "failure": "The rival gang still blocks the approach."
+    },
+    {
+      "attempt": "Try to lose the investigative reporter.",
+      "success": "The hero loses the reporter.",
+      "failure": "The reporter remains on the trail."
+    },
+    {
+      "attempt": "Try to evade the police.",
+      "success": "The hero evades the police.",
+      "failure": "The police remain a problem."
+    },
+    {
+      "attempt": "Find a way to proceed through the blackout.",
+      "success": "The hero finds a way through the blackout.",
+      "failure": "The blackout still obstructs the hero.",
+      "effect": {
+        "name": "a route through the blackout",
+        "initial": "unknown",
+        "success": "found",
+        "failure": "unknown",
+        "reveal_on_success": true
+      }
+    },
+    {
+      "attempt": "Try to send the bystanders away.",
+      "success": "The bystanders move away.",
+      "failure": "The bystanders remain nearby."
+    },
+    {
+      "attempt": "Try to get past the dangerous enforcer.",
+      "success": "The hero gets past the enforcer.",
+      "failure": "The enforcer remains in the way."
+    }
+  ],
+  "actions": [
+    {
+      "text": "recover or rescue",
+      "verbs": {
+        "information": "recover",
+        "person": "rescue",
+        "goods": "recover"
+      }
+    },
+    {
+      "text": "kidnap or purchase",
+      "verbs": {
+        "information": "purchase",
+        "person": "kidnap",
+        "goods": "purchase"
+      }
+    },
+    {
+      "text": "extort or obtain",
+      "verbs": {
+        "information": "obtain",
+        "person": "extort",
+        "goods": "obtain"
+      }
+    },
+    {
+      "text": "murder or destroy",
+      "verbs": {
+        "information": "destroy",
+        "person": "murder",
+        "goods": "destroy"
+      }
+    },
+    {
+      "text": "rob or steal",
+      "verbs": {
+        "information": "steal",
+        "person": "rob",
+        "goods": "steal"
+      }
+    },
+    {
+      "text": "frame or plant",
+      "verbs": {
+        "information": "plant",
+        "person": "frame",
+        "goods": "plant"
+      }
+    }
+  ],
+  "twists": {
+    "24": "A sniper may have a target.",
+    "22": "A church may matter to the job.",
+    "53": "Someone may be watching or informing."
+  }
+}
