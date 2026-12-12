@@ -46,7 +46,13 @@ def create_game(payload: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         segs_i = None
     try:
-        game = engine.create_game(template_id=template_id, actor=actor, seed=seed_i, segments=segs_i)
+        game = engine.create_game(
+            template_id=template_id,
+            actor=actor,
+            seed=seed_i,
+            segments=segs_i,
+            oracle_mode=str(payload.get("oracle_mode") or ("tce" if template_id == "goblin-gangsters" else "template")),
+        )
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
     return engine.to_dict(game)
@@ -112,6 +118,7 @@ def get_story(game_id: str) -> dict[str, Any]:
         "turns": game.turns_view(),
         "clock": game.clock(),
         "completed": game.completed,
+        "tce": game.oracle.export() if game.oracle else None,
     }
 
 

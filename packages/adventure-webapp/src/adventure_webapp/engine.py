@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import random
 import secrets
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -10,7 +11,9 @@ from typing import Any
 from fused.models import CharacterTraits, Clock, Scene, SceneStatus
 from fused.state import FusedState
 
+from . import ambush
 from .llm import generate_beat_choices, narrate_outcome
+from .oracle import ControlledOracle, create_oracle
 from .scenes import SCENE_TEMPLATES
 
 
@@ -45,6 +48,8 @@ class Turn:
     choice_id: str | None = None
     # resolved via rolled / forced / say_yes
     resolved_via: str | None = None
+    tce: list[str] = field(default_factory=list)
+    choice_descriptions: dict[str, str] = field(default_factory=dict)
 
     def lonelog_lines(self, actor: str) -> list[str]:
         """Render this turn as Lonelog (https://lonelog.org/) lines."""
@@ -72,8 +77,20 @@ class Game:
     completed: bool = False
     # traits for pool derivation
     traits: CharacterTraits | None = None
+    oracle: ControlledOracle | None = field(default=None, repr=False)
+    combat_rng: random.Random | None = field(default=None, repr=False)
 
     def clock(self) -> dict[str, Any]:
+        if self.oracle and self.template_id == "goblin-ambush":
+            effort = self.oracle.world.entities["combat"]["effort"]
+            assert isinstance(effort, int)
+            return {
+                "name": "raiders defeated",
+                "ticks": 3 - effort,
+                "segments": 3,
+                "completed": effort == 0,
+                "kind": "effort",
+            }
         clk = _pick_clock(self.fstate, self.scene)
         if not clk:
             return {"name": "progress", "ticks": 0, "segments": 6, "completed": False, "kind": "obstacle"}
@@ -101,7 +118,10 @@ class Game:
         for t in self.turns:
             lines.extend(t.lonelog_lines(self.actor))
         if self.completed:
-            lines += ["[/COMBAT]", f"=> Scene {self.scene.scene_id} resolved. [Thread:{self.scene.scene_id}|Closed]"]
+            result = "ended"
+            if self.combat_rng is not None and self.oracle:
+                result = "won" if self.oracle.world.entities["combat"]["status"] == "resolved" else "lost"
+            lines += ["[/COMBAT]", f"=> Scene {self.scene.scene_id} {result}. [Thread:{self.scene.scene_id}|Closed]"]
         return lines
 
     def story_lonelog(self) -> str:
@@ -140,7 +160,12 @@ class AdventureEngine:
         seed: int | None = None,
         segments: int | None = None,
         bundle_root: Any | None = None,
+        oracle_mode: str = "template",
     ) -> Game:
+        if oracle_mode not in {"template", "tce"}:
+            raise ValueError("oracle_mode must be template or tce")
+        if template_id == "goblin-gangsters" and oracle_mode != "tce":
+            raise ValueError("goblin-gangsters requires the tce oracle")
         tpl = SCENE_TEMPLATES.get(template_id) or SCENE_TEMPLATES["veiled-archive"]
         seed_v = (
             int(seed) if seed is not None else int.from_bytes(hashlib.sha256(actor.encode()).digest()[:2], "big") % 9999
@@ -175,7 +200,14 @@ class AdventureEngine:
             cast=[actor],
             seed=seed_v,
         )
-        # add scene via state so clocks hash is right, then force progress clock segments to requested
+        oracle = None
+        if oracle_mode == "tce":
+            oracle = create_oracle(template_id, seed_v, actor, scene.objective, scene.location, scene.threat)
+            if template_id == "goblin-gangsters":
+                scene.objective = str(oracle.setup["objective"])
+                scene.location = str(oracle.setup["location"])
+                scene.threat = str(oracle.setup["complication"])
+        # Record the generated scene only after its assignment is known.
         fstate.add_scene(scene)
         # Ensure progress clock uses requested segments
         prog_name = scene.clocks[0].name if scene.clocks else f"{scene_id}-progress"
@@ -198,7 +230,17 @@ class AdventureEngine:
             scene=scene,
             fstate=fstate,
             traits=traits,
+            oracle=oracle,
+            combat_rng=random.Random(seed_v) if oracle and template_id == "goblin-ambush" else None,
         )
+        if game.oracle:
+            game.fstate.record_effect(
+                "tce-setup",
+                actor,
+                "Controlled oracle initialized",
+                payload=game.oracle.export(),
+                scene_id=scene.scene_id,
+            )
         # seed first turn
         self._ensure_next_turn(game)
         self.games[game.game_id] = game
@@ -214,14 +256,19 @@ class AdventureEngine:
         if game.completed:
             return None
         clk = _pick_clock(game.fstate, game.scene)
-        if clk and clk.completed:
+        if clk and clk.completed and (game.oracle is None or game.oracle.stage_index >= len(game.oracle.stages)):
             game.completed = True
             game.scene.status = SceneStatus.resolved
             return None
         # beats cycle if we run out (rare — segment > beats)
         beat_idx = game.beat_idx % max(1, len(game.scene.beats))
         beat_title = game.scene.beats[beat_idx] if game.scene.beats else f"Beat {beat_idx + 1}"
-        ch = generate_beat_choices(False, game.template_id, beat_idx, game.actor)
+        if game.oracle:
+            beat_idx = game.oracle.stage_index
+            beat_title = game.oracle.stages[beat_idx].title
+            ch = game.oracle.proposal()
+        else:
+            ch = generate_beat_choices(False, game.template_id, beat_idx, game.actor)
         turn = Turn(
             seq=len(game.turns),
             beat_idx=beat_idx,
@@ -230,6 +277,7 @@ class AdventureEngine:
             choices={"obvious": str(ch["obvious"]), "option": str(ch["option"]), "odd": str(ch["odd"])},
             position=str(ch.get("position", "risky")),
             effect=str(ch.get("effect", "standard")),
+            choice_descriptions=ch.get("descriptions", {}),
         )
         # persist as pending
         game.turns.append(turn)
@@ -310,19 +358,23 @@ class AdventureEngine:
             resolved_via = "rolled"
 
         pick_text = pending.choices[cat]
+        if game.oracle:
+            game.oracle.validate_pick(pick_text)
         pending.picked = cat
         pending.pick_text = pick_text
 
         # --- gated roll: set_position_and_effect → action_roll ---
         # The gate is hard — action_roll fails without it (state.py:232)
-        try:
-            game.fstate.set_position_and_effect(game.actor, pick_text[:120], pending.position, pending.effect)
-        except Exception as e:
-            raise ValueError(str(e)) from e
-
-        clk = _pick_clock(game.fstate, game.scene)
-        clock_name = clk.name if clk else None
-        roll = game.fstate.action_roll(game.actor, clock=clock_name)
+        if game.combat_rng is not None and game.oracle is not None:
+            roll = ambush.roll(game.oracle.world, game.combat_rng)
+        else:
+            try:
+                game.fstate.set_position_and_effect(game.actor, pick_text[:120], pending.position, pending.effect)
+            except Exception as e:
+                raise ValueError(str(e)) from e
+            clk = _pick_clock(game.fstate, game.scene)
+            clock_name = clk.name if clk else None
+            roll = game.fstate.action_roll(game.actor, clock=clock_name)
         if not roll.get("valid", True):
             # surface gate error
             roll = {"valid": False, "reason": roll.get("reason", "gate failed")}
@@ -331,6 +383,20 @@ class AdventureEngine:
 
         pending.roll = roll
         pending.resolved_via = resolved_via if roll.get("outcome") else "rolled"
+        if game.oracle:
+            pending.tce = game.oracle.resolve(
+                pick_text,
+                str(roll["outcome"]),
+                bool(game.clock()["completed"]),
+                roll if game.combat_rng is not None else None,
+            )
+            game.fstate.record_effect(
+                "tce-turn",
+                game.actor,
+                " ".join(pending.tce),
+                payload={"tce": pending.tce, "outcome": roll["outcome"], "world": game.oracle.export()["world"]},
+                scene_id=game.scene.scene_id,
+            )
 
         # side-effect: record the chosen branch visibility via effect (not just choice)
         try:
@@ -353,7 +419,21 @@ class AdventureEngine:
         # narration — template-aware flavor (see llm.py _TEMPLATE_FLAVOR)
         clk_now = _pick_clock(game.fstate, game.scene)
         completed = bool(clk_now.completed) if clk_now else False
-        narration = narrate_outcome(game.actor, pending.beat_title, pick_text, roll, completed, game.template_id)
+        if game.oracle:
+            narration = (
+                f"{pending.choice_descriptions.get(cat, pick_text)} Outcome: {roll['outcome']}; "
+                f"progress: {roll['ticks']} ticks."
+                + (" Consequences: " + "; ".join(roll["consequence"]) + "." if roll["consequence"] else "")
+                + (" " + " ".join(pending.tce[1:]) if len(pending.tce) > 1 else "")
+            )
+            if game.combat_rng is not None:
+                status = game.oracle.world.entities["combat"]["status"]
+                if status == "resolved":
+                    narration += " The raiders are defeated; the pass is secure."
+                elif status == "defeated":
+                    narration += " You are overcome; the raiders still threaten the pass."
+        else:
+            narration = narrate_outcome(game.actor, pending.beat_title, pick_text, roll, completed, game.template_id)
         pending.narration = narration
 
         # advance beat index regardless of success — success ticks clock, failure still moves fiction forward
@@ -361,15 +441,19 @@ class AdventureEngine:
 
         # check completion
         clk_after = _pick_clock(game.fstate, game.scene)
-        if clk_after and clk_after.completed:
+        combat_done = game.combat_rng is not None and game.oracle is not None and game.oracle.stage_index > 0
+        if combat_done or (
+            clk_after
+            and clk_after.completed
+            and (game.oracle is None or game.oracle.stage_index >= len(game.oracle.stages))
+        ):
             game.completed = True
             game.scene.status = SceneStatus.resolved
             try:
                 game.fstate.record_effect(
                     "scene-end",
                     "GM",
-                    f"=> Scene {game.scene.scene_id} resolved — {game.scene.objective} "
-                    f"[Thread:{game.scene.scene_id}|Closed]",
+                    f"=> Scene {game.scene.scene_id} ended — [Thread:{game.scene.scene_id}|Closed]",
                     payload={"result": "completed", "clock": game.clock()},
                     scene_id=game.scene.scene_id,
                 )
@@ -377,6 +461,7 @@ class AdventureEngine:
                 pass
             return {
                 "completed": True,
+                "result": (game.oracle.world.entities["combat"]["status"] if combat_done and game.oracle else None),
                 "turn": asdict(pending),
                 "clock": game.clock(),
                 "story": game.story_text(),
@@ -404,6 +489,8 @@ class AdventureEngine:
             "game_id": game.game_id,
             "seed": game.seed,
             "template_id": game.template_id,
+            "oracle_mode": "tce" if game.oracle else "template",
+            "tce": game.oracle.export() if game.oracle else None,
             "actor": game.actor,
             "scene": {
                 "scene_id": game.scene.scene_id,
@@ -416,6 +503,11 @@ class AdventureEngine:
             },
             "clock": game.clock(),
             "completed": game.completed,
+            "result": (
+                game.oracle.world.entities["combat"]["status"]
+                if game.combat_rng is not None and game.oracle and game.completed
+                else None
+            ),
             "turns": game.turns_view(),
             "pending": pending,
             "story": game.story_text(),

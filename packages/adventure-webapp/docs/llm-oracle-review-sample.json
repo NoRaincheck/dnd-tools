@@ -1,0 +1,1605 @@
+{
+  "model": "LiquidAI/LFM3-1.7B-GGUF",
+  "server": "existing_openai_compatible",
+  "scenes": [
+    "veiled-archive",
+    "goblin-ambush",
+    "starlit-heist"
+  ],
+  "seeds": 1,
+  "turns_per_game": 12,
+  "segments": 6,
+  "seed_start": 42,
+  "startup_seconds": null,
+  "disable_thinking": true,
+  "warmup": {
+    "seconds": 0.26371429199934937,
+    "text": "{\n  \"word\": \"hello\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 10,
+      "prompt_tokens": 25,
+      "total_tokens": 35,
+      "prompt_tokens_details": {
+        "cached_tokens": 21
+      }
+    }
+  },
+  "batch_wall_seconds": 62.83885454197298,
+  "overall_seconds_including_warmup": 63.10270025001955,
+  "games": [
+    {
+      "scene": "veiled-archive",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 17.670367124985205,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Use the hidden door behind the catalog of forbidden totes and force the ward open.",
+            "option": "Follow the faint trail of phosphorescent dust leading from the collapsed reading alcove to the sealed chamber.",
+            "odd": "Summon the dormant sigil of the first archivist to project a holographic map of the ward's collapse points onto the floor."
+          },
+          "selected": "Use the hidden door behind the catalog of forbidden totes and force the ward open.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8141269999905489,
+              "text": "{\n  \"obvious\": \"Use the hidden door behind the catalog of forbidden totes and force the ward open.\",\n  \"option\": \"Follow the faint trail of phosphorescent dust leading from the collapsed reading alcove to the sealed chamber.\",\n  \"odd\": \"Summon the dormant sigil of the first archivist to project a holographic map of the ward's collapse points onto the floor.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 87,
+                "prompt_tokens": 166,
+                "total_tokens": 253,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7799359160126187,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 follows a subtle clue; Option 3 is implausible without prior knowledge; Option 1 is guesswork.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 40,
+                "prompt_tokens": 235,
+                "total_tokens": 275,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The vault door thrums with a sigil-lock, counting down to reseal.",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Disable the ward's counter-sigil with a resonant pulse from the archive's central crystal.",
+            "odd": "Negotiate a temporary passage with the ward's guardian using a stolen echo from the sealed archive's last entry."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1652727920154575,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Disable the ward's counter-sigil with a resonant pulse from the archive's central crystal.\",\n  \"odd\": \"Negotiate a temporary passage with the ward's guardian using a stolen echo from the sealed archive's last entry.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 82,
+                "prompt_tokens": 193,
+                "total_tokens": 275,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8104049999965355,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 1 succeeded; Option 2 uses same sigil-lock; Option 3 introduces negotiation not supported by prior action.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 40,
+                "prompt_tokens": 255,
+                "total_tokens": 295,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Rival seekers sweep the aisle with lanterns. You hear boots.",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the hidden door behind the catalog of forbidden totes to force the ward open and then search the inner chamber for Wyldfyre.",
+            "odd": "Summon a spectral archivist to retrieve Wyldfyre from the sealed archive's memory echo, bypassing the ward."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.196888125006808,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the hidden door behind the catalog of forbidden totes to force the ward open and then search the inner chamber for Wyldfyre.\",\n  \"odd\": \"Summon a spectral archivist to retrieve Wyldfyre from the sealed archive's memory echo, bypassing the ward.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 92,
+                "prompt_tokens": 220,
+                "total_tokens": 312,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8501360410009511,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 builds on option 1's door and adds search, while option 3 introduces an unrelated spectral archivist bypass.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 40,
+                "prompt_tokens": 293,
+                "total_tokens": 333,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Wyldfyre flares on the pedestal as stone shudders. The ward is failing.",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the hidden door behind the catalog of forbidden totes to force the ward open and then locate the sigil-lock.",
+            "odd": "Summon a spectral archivist to retrieve the sigil-lock from the veil and hand it to you."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.090766291017644,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the hidden door behind the catalog of forbidden totes to force the ward open and then locate the sigil-lock.\",\n  \"odd\": \"Summon a spectral archivist to retrieve the sigil-lock from the veil and hand it to you.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 85,
+                "prompt_tokens": 256,
+                "total_tokens": 341,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.95263583297492,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 repeats failed attempt; option 3 introduces spectral archivist which is odd and not previously mentioned; option 1 is the only distinct viable path.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 323,
+                "total_tokens": 369,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the faintly glowing sigil residue on the floor to trace the hidden door's alignment and pry it open.",
+            "odd": "Summon a spectral librarian to recite the archive's forgotten key sequence and unlock the concealed passage."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1139387910079677,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the faintly glowing sigil residue on the floor to trace the hidden door's alignment and pry it open.\",\n  \"odd\": \"Summon a spectral librarian to recite the archive's forgotten key sequence and unlock the concealed passage.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 83,
+                "prompt_tokens": 254,
+                "total_tokens": 337,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8658642920199782,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option odd provides a plausible method to locate hidden door via sigil residue; prior attempts failed, suggesting need for subtle cues.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 319,
+                "total_tokens": 358,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The vault door thrums with a sigil-lock, counting down to reseal.",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the archive's dormant resonance field to temporarily destabilize the sigil-lock and extract the blade.",
+            "odd": "Summon a spectral archivist to retrieve Wyldfyre from the veil's memory echo, bypassing the lock."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.2114465000049677,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the archive's dormant resonance field to temporarily destabilize the sigil-lock and extract the blade.\",\n  \"odd\": \"Summon a spectral archivist to retrieve Wyldfyre from the veil's memory echo, bypassing the lock.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 84,
+                "prompt_tokens": 254,
+                "total_tokens": 338,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7933430419943761,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 uses resonance field to destabilize lock, plausible and distinct from force attempts.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 33,
+                "prompt_tokens": 320,
+                "total_tokens": 353,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Rival seekers sweep the aisle with lanterns. You hear boots.",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the archive's internal echo chamber to replay the last successful retrieval and trigger the lock's reset sequence.",
+            "odd": "Summon a minor spectral echo of the previous successful retrieval to guide the sigil-lock open without physical force."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.989535041997442,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the archive's internal echo chamber to replay the last successful retrieval and trigger the lock's reset sequence.\",\n  \"odd\": \"Summon a minor spectral echo of the previous successful retrieval to guide the sigil-lock open without physical force.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 84,
+                "prompt_tokens": 251,
+                "total_tokens": 335,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7620080419874284,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option uses internal echo to replay success, plausible and distinct from force.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 29,
+                "prompt_tokens": 316,
+                "total_tokens": 345,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Wyldfyre flares on the pedestal as stone shudders. The ward is failing.",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the archive's dormant resonance field to temporarily destabilize the ward and pull the flaming blade from the pedestal.",
+            "odd": "Summon a spectral archivist to retrieve Wyldfyre from the veil using only the echo of the sigil-lock's final chime."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1793423329945654,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the archive's dormant resonance field to temporarily destabilize the ward and pull the flaming blade from the pedestal.\",\n  \"odd\": \"Summon a spectral archivist to retrieve Wyldfyre from the veil using only the echo of the sigil-lock's final chime.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 94,
+                "prompt_tokens": 258,
+                "total_tokens": 352,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8725201660126913,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 uses the archive's field to destabilize ward, plausible and distinct from forceful attempts.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 333,
+                "total_tokens": 369,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+            "option": "Use the archive's internal map to locate the concealed passage and pry the sigil-lock from within.",
+            "odd": "Trigger the dormant resonance beacon hidden in the wall to create a temporary echo that reveals the hidden chamber's position."
+          },
+          "selected": "Force the sigil-lock open with the hidden door and retrieve Wyldfyre.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1301589170179795,
+              "text": "{\n  \"obvious\": \"Force the sigil-lock open with the hidden door and retrieve Wyldfyre.\",\n  \"option\": \"Use the archive's internal map to locate the concealed passage and pry the sigil-lock from within.\",\n  \"odd\": \"Trigger the dormant resonance beacon hidden in the wall to create a temporary echo that reveals the hidden chamber's position.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 81,
+                "prompt_tokens": 255,
+                "total_tokens": 336,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.081043749989476,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 uses internal map and pry, plausible and avoids force; Option 3 uses beacon for echo, plausible and non-violent; Option 1 failed repeatedly, so not best.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 318,
+                "total_tokens": 372,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "veiled-archive",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.03310208301991224,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Location: Undercity — Veiled Archive.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "scene": "goblin-ambush",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 25.111307999992277,
+      "turns": 11,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Dodge the goblin arrows and run to the ridge to draw fire.",
+            "option": "Use a sturdy branch to block the first wave and create a barrier for the others.",
+            "odd": "Signal the nearest village with a fire signal to draw the goblins away from the pass."
+          },
+          "selected": "Dodge the goblin arrows and run to the ridge to draw fire.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1523424999904819,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows and run to the ridge to draw fire.\",\n  \"option\": \"Use a sturdy branch to block the first wave and create a barrier for the others.\",\n  \"odd\": \"Signal the nearest village with a fire signal to draw the goblins away from the pass.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 71,
+                "prompt_tokens": 168,
+                "total_tokens": 239,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7246884999913163,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"All options address the goblin threat and the narrow road; the odd option is a plausible, distinct tactic.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 220,
+                "total_tokens": 256,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Dodge the goblin arrows and run to the ridge to draw fire.",
+            "option": "Throw a fire stone at the nearest goblin and force them to retreat.",
+            "odd": "Use a sturdy branch to create a makeshift shield and block the first wave of arrows."
+          },
+          "selected": "Dodge the goblin arrows and run to the ridge to draw fire.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1506706660147756,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows and run to the ridge to draw fire.\",\n  \"option\": \"Throw a fire stone at the nearest goblin and force them to retreat.\",\n  \"odd\": \"Use a sturdy branch to create a makeshift shield and block the first wave of arrows.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 189,
+                "total_tokens": 257,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.764128457987681,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"All options address the goblin threat; the obvious is viable, the odd is creative, and the fire stone is plausible.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 238,
+                "total_tokens": 277,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, draw fire, and break the chief's blade.",
+            "option": "Use a sturdy branch to swing and strike the goblin chief's arm, then retreat to the ridge.",
+            "odd": "Summon a nearby stone to create a makeshift shield and use it to block the goblin's blade while you run."
+          },
+          "selected": "Dodge the goblin arrows, draw fire, and break the chief's blade.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.3895961249945685,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, draw fire, and break the chief's blade.\",\n  \"option\": \"Use a sturdy branch to swing and strike the goblin chief's arm, then retreat to the ridge.\",\n  \"odd\": \"Summon a nearby stone to create a makeshift shield and use it to block the goblin's blade while you run.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 84,
+                "prompt_tokens": 219,
+                "total_tokens": 303,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8034988330036867,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 matches the obvious dodge-and-fire plan; option 3 is odd and less plausible.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 284,
+                "total_tokens": 320,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The raiders waver. How do you seal the victory?",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to block one of the arrows and create a distraction while you run to the ridge.",
+            "odd": "Sneak into the goblin camp at night, steal their food, and lure them out with a false signal to draw their attention away from your path."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.680372582981363,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to block one of the arrows and create a distraction while you run to the ridge.\",\n  \"odd\": \"Sneak into the goblin camp at night, steal their food, and lure them out with a false signal to draw their attention away from your path.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 96,
+                "prompt_tokens": 244,
+                "total_tokens": 340,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8664480420120526,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 is a plausible tactical move to create distraction and force retreat; option 3 is odd and unlikely to succeed.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 321,
+                "total_tokens": 360,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to create a makeshift shield and block the first wave of arrows before they reach you.",
+            "odd": "Signal the nearest village to send a messenger with a warning and a hidden trap to lure the goblins into a pit."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.5813930830045138,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to create a makeshift shield and block the first wave of arrows before they reach you.\",\n  \"odd\": \"Signal the nearest village to send a messenger with a warning and a hidden trap to lure the goblins into a pit.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 90,
+                "prompt_tokens": 256,
+                "total_tokens": 346,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6911599579907488,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option matches successful prior action and fits immediate threat\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 24,
+                "prompt_tokens": 327,
+                "total_tokens": 351,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to block the arrows and create a barrier for the pass.",
+            "odd": "Signal the nearest village to send a messenger and set up a decoy to draw the goblins away while you hold the pass."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.4395485410059337,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to block the arrows and create a barrier for the pass.\",\n  \"odd\": \"Signal the nearest village to send a messenger and set up a decoy to draw the goblins away while you hold the pass.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 85,
+                "prompt_tokens": 259,
+                "total_tokens": 344,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7383746249834076,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 matches recent success and is plausible for holding the pass.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 28,
+                "prompt_tokens": 325,
+                "total_tokens": 353,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to swing and strike the goblin chief's arm, knocking him down and creating a gap for an escape.",
+            "odd": "Throw a handful of wild berries at the goblin chief's face to cause a sudden sneeze and blind him, then run away."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.5265074170019943,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to swing and strike the goblin chief's arm, knocking him down and creating a gap for an escape.\",\n  \"odd\": \"Throw a handful of wild berries at the goblin chief's face to cause a sudden sneeze and blind him, then run away.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 96,
+                "prompt_tokens": 267,
+                "total_tokens": 363,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8731322080129758,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 is a plausible, distinct, and effective alternative to the obvious dodge-and-fire tactic.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 344,
+                "total_tokens": 380,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The raiders waver. How do you seal the victory?",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to create a makeshift shield and block the arrows while you retreat to the ridge.",
+            "odd": "Signal the nearest village to send a messenger with a warning and a decoy to draw the goblins away from the pass."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.498415332986042,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to create a makeshift shield and block the arrows while you retreat to the ridge.\",\n  \"odd\": \"Signal the nearest village to send a messenger with a warning and a decoy to draw the goblins away from the pass.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 89,
+                "prompt_tokens": 264,
+                "total_tokens": 353,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9096818749967497,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 provides a concrete shield and retreat, distinct from the failed dodge; option 3 is odd and less effective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 40,
+                "prompt_tokens": 334,
+                "total_tokens": 374,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to create a shield and block the arrows while moving to the ridge.",
+            "odd": "Signal the nearest village with a fire signal to draw the goblins away before they reach the pass."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.2894544999871869,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to create a shield and block the arrows while moving to the ridge.\",\n  \"odd\": \"Signal the nearest village with a fire signal to draw the goblins away before they reach the pass.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 81,
+                "prompt_tokens": 269,
+                "total_tokens": 350,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8597410829970613,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 is a plausible alternative to the obvious dodge; option 3 is odd and less effective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 331,
+                "total_tokens": 367,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to create a barrier and block their arrows while moving to the ridge.",
+            "odd": "Signal the nearest village to reinforce the pass and lure the goblins into a trap near a water source."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.2867748329881579,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to create a barrier and block their arrows while moving to the ridge.\",\n  \"odd\": \"Signal the nearest village to reinforce the pass and lure the goblins into a trap near a water source.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 82,
+                "prompt_tokens": 264,
+                "total_tokens": 346,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.127428667008644,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 3 is distinct and plausible as a defensive tactic; option 1 failed twice but succeeded once, option 2 is a new barrier method, option 3 is a social lure trap.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 328,
+                "total_tokens": 382,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+            "option": "Use a sturdy branch to block the goblin chief's blade and strike him while he is distracted by his drumbeat.",
+            "odd": "Summon a nearby stone to create a makeshift shield and use it to deflect the goblin's attacks while you escape."
+          },
+          "selected": "Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.637669208983425,
+              "text": "{\n  \"obvious\": \"Dodge the goblin arrows, run to the ridge, and draw their fire to force them to retreat.\",\n  \"option\": \"Use a sturdy branch to block the goblin chief's blade and strike him while he is distracted by his drumbeat.\",\n  \"odd\": \"Summon a nearby stone to create a makeshift shield and use it to deflect the goblin's attacks while you escape.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 93,
+                "prompt_tokens": 267,
+                "total_tokens": 360,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1135496670030989,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 is a plausible, distinct, and effective solution to the goblin chief's blade attack; option 1 failed previously and option 3 is odd and less direct.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 341,
+                "total_tokens": 391,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "goblin-ambush",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.029197166993981227,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Survive the ambush on the road to Tanglewood and hold the pass. Location: Wilderlands — Tanglewood Road.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "scene": "starlit-heist",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 19.961290167004336,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Pick the side door, use the moon sigil's glow to mask the entrance, and slip through the guard's blind spot.",
+            "option": "Hack the guard's patrol schedule and wait for the shift change to sneak in unseen.",
+            "odd": "Summon a stray firefly swarm to create a temporary distraction and a glowing path across the courtyard."
+          },
+          "selected": "Pick the side door, use the moon sigil's glow to mask the entrance, and slip through the guard's blind spot.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.2900965830194764,
+              "text": "{\n  \"obvious\": \"Pick the side door, use the moon sigil's glow to mask the entrance, and slip through the guard's blind spot.\",\n  \"option\": \"Hack the guard's patrol schedule and wait for the shift change to sneak in unseen.\",\n  \"odd\": \"Summon a stray firefly swarm to create a temporary distraction and a glowing path across the courtyard.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 87,
+                "prompt_tokens": 164,
+                "total_tokens": 251,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.75465116702253,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"All options address entry; the firefly swarm offers a unique, plausible distraction not covered by others.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 34,
+                "prompt_tokens": 232,
+                "total_tokens": 266,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The guildhouse is a maze. The sigil could be anywhere.",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Deploy a lightweight tethered net from the side door to catch the sigil mid-air while the guard is distracted.",
+            "odd": "Call in the city watch's signal fire to create a temporary blinding flash that reveals the sigil's hidden compartment behind the false wall."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1665322499757167,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Deploy a lightweight tethered net from the side door to catch the sigil mid-air while the guard is distracted.\",\n  \"odd\": \"Call in the city watch's signal fire to create a temporary blinding flash that reveals the sigil's hidden compartment behind the false wall.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 93,
+                "prompt_tokens": 201,
+                "total_tokens": 294,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7888887919834815,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 1 already succeeded; Option 2 adds unnecessary equipment; Option 3 is vague and less plausible.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 275,
+                "total_tokens": 311,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The moon-sigil hangs in a lattice of light. One twitch triggers the alarm.",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Disable the city watch's motion sensors with a quick EMP pulse from the sigil's core before entering.",
+            "odd": "Sacrifice a personal sigil fragment to create a temporary resonance field that disorients the wards for a window of three seconds."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.295893167000031,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Disable the city watch's motion sensors with a quick EMP pulse from the sigil's core before entering.\",\n  \"odd\": \"Sacrifice a personal sigil fragment to create a temporary resonance field that disorients the wards for a window of three seconds.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 90,
+                "prompt_tokens": 237,
+                "total_tokens": 327,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8391402919951361,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 offers a direct countermeasure to the watch and wards, distinct from the masking approach.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 36,
+                "prompt_tokens": 308,
+                "total_tokens": 344,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Guards turn. You have seconds before the absence is noticed.",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Distract the guard with a false alarm by throwing a glowing crystal into the street, then slip through the side window.",
+            "odd": "Activate the moon sigil's resonance to create a temporary portal that projects the sigil onto the wall, making the sigil appear as a natural artifact."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.555914833996212,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Distract the guard with a false alarm by throwing a glowing crystal into the street, then slip through the side window.\",\n  \"odd\": \"Activate the moon sigil's resonance to create a temporary portal that projects the sigil onto the wall, making the sigil appear as a natural artifact.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 97,
+                "prompt_tokens": 263,
+                "total_tokens": 360,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1024677919922397,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 and 3 share identical masking actions; option 1 is the obvious but fails in recent turns; option 3 is odd and plausible as a portal trick.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 341,
+                "total_tokens": 391,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Disable the guard's motion sensors with a quick EMP pulse from a nearby lantern and then slip through the gap.",
+            "odd": "Summon a flock of fireflies to create a temporary distraction and a glowing trail that leads the guards away from the sigil chamber."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.2796294169966131,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Disable the guard's motion sensors with a quick EMP pulse from a nearby lantern and then slip through the gap.\",\n  \"odd\": \"Summon a flock of fireflies to create a temporary distraction and a glowing trail that leads the guards away from the sigil chamber.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 93,
+                "prompt_tokens": 258,
+                "total_tokens": 351,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7691429590049665,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 3 succeeded while others failed; odd is distinct and plausible.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 28,
+                "prompt_tokens": 332,
+                "total_tokens": 360,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The guildhouse is a maze. The sigil could be anywhere.",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Disable the guard's motion sensors with a quick EMP pulse from the sigil's core before the patrol passes.",
+            "odd": "Sneak into the guildhouse's ventilation shaft and retrieve the sigil from the storage locker hidden behind the ventilation grates."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.1582961670064833,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Disable the guard's motion sensors with a quick EMP pulse from the sigil's core before the patrol passes.\",\n  \"odd\": \"Sneak into the guildhouse's ventilation shaft and retrieve the sigil from the storage locker hidden behind the ventilation grates.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 91,
+                "prompt_tokens": 259,
+                "total_tokens": 350,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8579832499963231,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 is a direct, plausible countermeasure to the threat and distinct from the masking attempts.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 35,
+                "prompt_tokens": 331,
+                "total_tokens": 366,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The moon-sigil hangs in a lattice of light. One twitch triggers the alarm.",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Disable the city watch's motion sensors with a quick EMP pulse from the sigil's core before the guard patrols.",
+            "odd": "Sacrifice a nearby lantern to create a temporary darkness corridor that bends the sigil's light path, letting you reach the lattice from the opposite side."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.3832986660127062,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Disable the city watch's motion sensors with a quick EMP pulse from the sigil's core before the guard patrols.\",\n  \"odd\": \"Sacrifice a nearby lantern to create a temporary darkness corridor that bends the sigil's light path, letting you reach the lattice from the opposite side.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 98,
+                "prompt_tokens": 263,
+                "total_tokens": 361,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9964264160080347,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"Option 2 is a plausible EMP countermeasure but conflicts with the 'twitch' alarm risk; Option 3 is odd and less direct.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 43,
+                "prompt_tokens": 342,
+                "total_tokens": 385,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Guards turn. You have seconds before the absence is noticed.",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Distract the guard with a loud, improvised noise (e.g., a broken bell or a thrown object) to draw attention away from the entrance.",
+            "odd": "Activate the guildhouse's old ventilation shaft to create a temporary tunnel and slip through the guard's blind spot without using the sigil."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.3294004169874825,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Distract the guard with a loud, improvised noise (e.g., a broken bell or a thrown object) to draw attention away from the entrance.\",\n  \"odd\": \"Activate the guildhouse's old ventilation shaft to create a temporary tunnel and slip through the guard's blind spot without using the sigil.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 258,
+                "total_tokens": 358,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.0306344169948716,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"All three options involve using the moon sigil's glow to mask the entrance, which has failed repeatedly; the odd option uses ventilation shaft instead, making it distinct and plausible.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 339,
+                "total_tokens": 388,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+            "option": "Disable the guard's motion sensors with a quick EMP pulse from a nearby lantern.",
+            "odd": "Sneak into the guildhouse's ventilation shaft and retrieve the sigil from the storage locker, then re-enter through the moonlit window."
+          },
+          "selected": "Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.5451047089882195,
+              "text": "{\n  \"obvious\": \"Use the moon sigil's glow to mask the entrance and slip through the guard's blind spot.\",\n  \"option\": \"Disable the guard's motion sensors with a quick EMP pulse from a nearby lantern.\",\n  \"odd\": \"Sneak into the guildhouse's ventilation shaft and retrieve the sigil from the storage locker, then re-enter through the moonlit window.\"\n  }",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 90,
+                "prompt_tokens": 259,
+                "total_tokens": 349,
+                "prompt_tokens_details": {
+                  "cached_tokens": 67
+                }
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8110189170110971,
+              "text": "{\n  \"accept\": true,\n  \"reason\": \"All three options repeat the same failed action; the odd option offers a distinct alternative.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 31,
+                "prompt_tokens": 330,
+                "total_tokens": 361,
+                "prompt_tokens_details": {
+                  "cached_tokens": 48
+                }
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "starlit-heist",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.032915250019868836,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Lift the moon-sigil from the guildhouse during the masquerade. Location: Everspire — Guildhouse.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

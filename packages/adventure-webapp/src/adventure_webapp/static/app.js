@@ -35,6 +35,8 @@ function renderTemplateMeta(){
   const tid = $("template").value;
   const t = templates.find(x=>x.template_id===tid);
   if(!t) return;
+  if(tid === "goblin-gangsters") $("oracle-mode").value = "tce";
+  $("oracle-mode").disabled = tid === "goblin-gangsters";
   $("template-meta").textContent = `${t.location||""} · ${t.threat||""} · ${t.segments} segments · ${t.beats.length} beats`;
   $("template-desc").textContent = `${t.objective} — beats: ${t.beats.join(" → ")}`;
 }
@@ -42,11 +44,12 @@ function renderTemplateMeta(){
 async function startScene(){
   const template_id = $("template").value;
   const actor = $("actor").value.trim() || "Elaria";
+  const oracle_mode = $("oracle-mode").value;
   const seed = $("seed").value ? parseInt($("seed").value,10) : null;
   const btn = $("btn-start");
   btn.disabled = true; btn.textContent = "Starting...";
   try {
-    const data = await fetchJSON("/api/games", {method:"POST", body: JSON.stringify({template_id, actor, seed})});
+    const data = await fetchJSON("/api/games", {method:"POST", body: JSON.stringify({template_id, actor, seed, oracle_mode})});
     gameId = data.game_id;
     lastGame = data;
     $("game-id").textContent = gameId;
@@ -77,7 +80,7 @@ function renderGame(g){
   renderDebug(g);
   if(g.completed){
     stopAuto();
-    $("turn-area").insertAdjacentHTML("beforeend", `<div class="empty" style="margin-top:12px">Scene resolved — story below is the full arc. Toggle choices/rolls or start a new scene.</div>`);
+    $("turn-area").insertAdjacentHTML("beforeend", `<div class="empty" style="margin-top:12px">${g.result === "defeated" ? "You were overcome; the encounter ended in defeat." : "Scene resolved."} The story is below. Toggle choices/rolls or start a new scene.</div>`);
   } else if($("auto").checked){
     scheduleAuto();
   }
@@ -99,10 +102,12 @@ function renderTurnArea(g){
   // Build 3 cards
   const cards = ["obvious","option","odd"].map(cat=>{
     const txt = choices[cat]||"";
-    const label = cat + (cat==="obvious"?" · safe":"") + (cat==="odd"?" · wild":"");
+    const label = cat;
+    const description = (pending.choice_descriptions||{})[cat];
     return `<div class="choice-card" data-pick="${cat}" onclick="pick('${cat}')">
       <div class="label">${esc(label)} <span class="pill" style="float:right">pick</span></div>
-      <div>${esc(txt)}</div>
+      <div>${esc(description || txt)}</div>
+      ${description ? `<div class="small muted">${esc(txt)}</div>` : ""}
       <div class="small muted" style="margin-top:6px">${esc(pending.position)}/${esc(pending.effect)}</div>
     </div>`;
   }).join("");
@@ -111,7 +116,7 @@ function renderTurnArea(g){
       <div class="small muted">Beat ${pending.beat_idx+1}: ${esc(pending.beat_title)} · seq ${pending.seq}</div>
       <div style="font-weight:700;margin:4px 0">${esc(pending.situation)}</div>
       <div class="choice-grid">${cards}</div>
-      <div class="small muted">Pick one — the tool then rolls <code>action_roll</code> (1d6 pool). Even the obvious 4-6 can be a <em>partial</em> or <em>failure</em> if the die is low. ${showRolls?"Outcome + ticks appear in Story.":""}</div>
+      <div class="small muted">${lastGame && lastGame.clock && lastGame.clock.kind === "effort" ? "Pick an action. Roll two dice; each success removes one enemy effort. Failure costs resolve." : "Pick an action to roll for the outcome."} ${showRolls?"Outcome and progress appear in Story.":""}</div>
       <div class="controls" style="margin-top:10px">
         <button class="ghost" onclick="autoOnce()">Auto pick via Triple-O 1d6</button>
         <span class="small muted">Auto distribution: 4-6 obvious, 2-3 option, 1 odd.</span>
@@ -154,7 +159,7 @@ function renderStory(g){
       });
       html += `</div>`;
     } else if(t.picked){
-      html += `<div class="small" style="margin-top:6px"><span class="pill chosen">${esc(t.picked)} chosen</span> ${esc(t.pick_text||"")}</div>`;
+      html += `<div class="small" style="margin-top:6px"><span class="pill chosen">${esc(t.picked)} chosen</span> ${esc((t.choice_descriptions||{})[t.picked] || t.pick_text || "")}</div>`;
     }
     if(showOutcome && t.roll){
       const consTxt = cons.length ? ` — ${esc(cons.slice(0,2).join("; "))}` : "";
@@ -170,7 +175,7 @@ function renderStory(g){
     const isPending = !t.picked;
     return `<div class="turn ${isPending?"pending":"done"}" style="padding:8px 10px">
       <div class="small muted">#${t.seq} · ${esc(t.beat_title)} ${isPending?'<span class="pill">pending</span>': outcomePill(t.roll? t.roll.outcome:"")}</div>
-      ${t.picked? `<div class="small"><b>Picked ${esc(t.picked)}:</b> ${esc(t.pick_text||"")} ${t.roll?`→ ${esc(t.roll.outcome)}`:""}</div>` : `<div class="small muted">Awaiting pick…</div>`}
+      ${t.picked? `<div class="small"><b>Picked ${esc(t.picked)}:</b> ${esc((t.choice_descriptions||{})[t.picked] || t.pick_text || "")} ${t.roll?`→ ${esc(t.roll.outcome)}`:""}</div>` : `<div class="small muted">Awaiting pick…</div>`}
       ${t.narration? `<div class="small" style="margin-top:4px">${esc(t.narration.slice(0,180))}</div>`:""}
     </div>`;
   }).join("");

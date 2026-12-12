@@ -1,0 +1,2065 @@
+{
+  "model": "/tmp/dnd-qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "server": "llama-server",
+  "scenes": [
+    "veiled-archive",
+    "goblin-ambush",
+    "starlit-heist"
+  ],
+  "seeds": 1,
+  "turns_per_game": 12,
+  "segments": 6,
+  "seed_start": 42,
+  "startup_seconds": 0.7835551250027493,
+  "warmup": {
+    "seconds": 0.4330124580010306,
+    "text": "{\n  \"word\": \"AI\"\n}\n",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 34,
+      "total_tokens": 48
+    }
+  },
+  "batch_wall_seconds": 109.35516462498344,
+  "overall_seconds_including_startup_warmup": 110.57195574999787,
+  "games": [
+    {
+      "scene": "veiled-archive",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 35.083268124988535,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Follow the archivist's chalk marks down the service stair",
+            "option": "Bribe the porter for the back ledger and pick the side door",
+            "odd": "Pry open the sealed dumbwaiter and ride it down humming"
+          },
+          "selected": "Follow the archivist's chalk marks down the service stair",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8463145419955254,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Use a hidden map to navigate the subterranean passages\",\n  \"odd\": \"Invoke a hidden portal to teleport directly to the antechamber\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 142,
+                "total_tokens": 196
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.5018032499938272,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The antechamber is hidden somewhere beneath the library, so searching the library for clues or using a hidden map to navigate the subterranean passages would not be effective. An odd option like invoking a hidden portal to teleport directly to the antechamber is also not plausible as it would bypass the need to search for clues or navigate the subterranean passages",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 176,
+                "total_tokens": 276
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.728419582999777,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Use a hidden map to navigate the labyrinthine passages\",\n  \"odd\": \"Invoke a powerful artifact to open the sealed archive\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 153,
+                "total_tokens": 203
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.285066625016043,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The antechamber is hidden somewhere beneath the library, so searching the library for clues or invoking a powerful artifact to open the sealed archive would not be the best approach. The use of a hidden map to navigate the labyrinthine passages is also not a viable option as the antechamber is hidden beneath the library.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 94,
+                "prompt_tokens": 172,
+                "total_tokens": 266
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The vault door thrums with a sigil-lock, counting down to reseal.",
+          "options": {
+            "obvious": "Trace the sigils methodically and dispel the key glyph",
+            "option": "Jam the mechanism with iron shavings and force the lock",
+            "odd": "Mimic the old archivist's oath aloud to trick the ward"
+          },
+          "selected": "Trace the sigils methodically and dispel the key glyph",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7355553339875769,
+              "text": "{\n  \"obvious\": \"Enter the sealed archive and search for Wyldfyre\",\n  \"option\": \"Use a distraction to open the vault door\",\n  \"odd\": \"Summon a portal to teleport to the vault\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 164,
+                "total_tokens": 213
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.5349543749762233,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective. The vault door is already locked and counting down, indicating that the vault is sealed. The archivist's chalk marks suggest a specific path to follow, not a way to open the vault. Summoning a portal would not be a viable option as it would likely cause the vault to collapse. The objective is to recover Wyldfyre from the sealed archive, not to open",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 197,
+                "total_tokens": 297
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.758857665990945,
+              "text": "{\n  \"obvious\": \"Enter the archive and search for Wyldfyre\",\n  \"option\": \"Use a hidden passage to bypass the vault door\",\n  \"odd\": \"Summon a portal to teleport to the vault\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 175,
+                "total_tokens": 228
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3858064590021968,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective. The vault door is already locked and counting down, indicating that the vault is sealed. The archivist's chalk marks and the recent turn of following the archivist's chalk marks suggest that the vault is sealed, and there is no need to bypass the vault door or use a hidden passage. Summoning a portal to teleport to the vault is also not a plausible option as it",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 197,
+                "total_tokens": 297
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Rival seekers sweep the aisle with lanterns. You hear boots.",
+          "options": {
+            "obvious": "Slip behind the shelves and let rivals pass",
+            "option": "Bargain — offer rivals a share of lesser tomes",
+            "odd": "Topple a stack to block the lane and sprint through dust"
+          },
+          "selected": "Slip behind the shelves and let rivals pass",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7768857080081943,
+              "text": "{\n  \"obvious\": \"Enter the archive and search for Wyldfyre\",\n  \"option\": \"Use the key glyph to bypass the wards\",\n  \"odd\": \"Summon a ghostly figure to assist in the search\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 183,
+                "total_tokens": 233
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8072767090052366,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The archivist's chalk marks and sigils are likely to be the only way to bypass the wards, making the key glyph unnecessary.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 52,
+                "prompt_tokens": 217,
+                "total_tokens": 269
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7675531250133645,
+              "text": "{\n  \"obvious\": \"Search the service stair for clues\",\n  \"option\": \"Use the key glyph to bypass the wards\",\n  \"odd\": \"Invoke the archivist's magic to open the sealed archive\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 226,
+                "total_tokens": 277
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7490279169869609,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The archivist's magic is likely the key to opening the sealed archive, not an obvious clue or a method to bypass wards.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 214,
+                "total_tokens": 265
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Wyldfyre flares on the pedestal as stone shudders. The ward is failing.",
+          "options": {
+            "obvious": "Seize Wyldfyre with the ward-cloth and brace for collapse",
+            "option": "Anchor a rope to the balustrade and swing to the prize",
+            "odd": "Whisper Wyldfyre's name and beckon — let it come to you"
+          },
+          "selected": "Seize Wyldfyre with the ward-cloth and brace for collapse",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7706302920123562,
+              "text": "{\n  \"obvious\": \"Enter the archive and retrieve Wyldfyre\",\n  \"option\": \"Use a hidden passage to bypass the wards\",\n  \"odd\": \"Summon a portal to the surface to alert the city\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 209,
+                "total_tokens": 258
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1901000420039054,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the scenario. The options do not offer a clear path to either retrieving Wyldfyre or bypassing the wards. The objective is to recover Wyldfyre from the sealed archive before the ward collapses, and the options do not address this objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 79,
+                "prompt_tokens": 242,
+                "total_tokens": 321
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7935984170180745,
+              "text": "{\n  \"obvious\": \"Enter the archive and retrieve Wyldfyre\",\n  \"option\": \"Use a hidden passage to bypass the wards\",\n  \"odd\": \"Summon a powerful artifact to temporarily stabilize the wards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 52,
+                "prompt_tokens": 254,
+                "total_tokens": 306
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7695296250167303,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The options do not offer a clear path to success and do not address the main threat of the collapsing wards and rival seekers.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 241,
+                "total_tokens": 297
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Follow the archivist's chalk marks down the service stair",
+            "option": "Bribe the porter for the back ledger and pick the side door",
+            "odd": "Pry open the sealed dumbwaiter and ride it down humming"
+          },
+          "selected": "Follow the archivist's chalk marks down the service stair",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.9033436660247389,
+              "text": "{\n  \"obvious\": \"Trace the sigils methodically and dispel the key glyph\",\n  \"option\": \"Slip behind the shelves and let rivals pass\",\n  \"odd\": \"Seize Wyldfyre with the ward-cloth and brace for collapse\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 58,
+                "prompt_tokens": 210,
+                "total_tokens": 268
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.003528458008077,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The 'obvious' option is the correct approach to finding the antechamber, while the 'odd' option is the most likely to fail due to the collapsing wards and rival seekers.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 63,
+                "prompt_tokens": 252,
+                "total_tokens": 315
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8008722090162337,
+              "text": "{\n  \"obvious\": \"Search the shelves for clues or signs of the antechamber\",\n  \"option\": \"Use a distraction to lure rivals away\",\n  \"odd\": \"Invoke a powerful artifact to bypass the wards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 259,
+                "total_tokens": 312
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3310828749963548,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The objective is to recover Wyldfyre from the sealed archive before the ward collapses, and the recent turns have already failed the first two options. The third option, invoking a powerful artifact to bypass the wards, is not a plausible solution as it is not mentioned in the context and does not seem to fit the situation.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 96,
+                "prompt_tokens": 243,
+                "total_tokens": 339
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The vault door thrums with a sigil-lock, counting down to reseal.",
+          "options": {
+            "obvious": "Trace the sigils methodically and dispel the key glyph",
+            "option": "Jam the mechanism with iron shavings and force the lock",
+            "odd": "Mimic the old archivist's oath aloud to trick the ward"
+          },
+          "selected": "Trace the sigils methodically and dispel the key glyph",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8538307499838993,
+              "text": "{\n  \"obvious\": \"Slip behind the shelves and let rivals pass\",\n  \"option\": \"Seize Wyldfyre with the ward-cloth and brace for collapse\",\n  \"odd\": \"Follow the archivist's chalk marks down the service stair\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 57,
+                "prompt_tokens": 210,
+                "total_tokens": 267
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.4810993330029305,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The vault door thrums with a sigil-lock, counting down to reseal, and the objective is to recover Wyldfyre from the sealed archive before the ward collapses. The obvious option is to slip behind the shelves and let rivals pass, which is not a plausible action given the urgency of the situation. The odd option is to follow the archivist's chalk marks down",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 251,
+                "total_tokens": 351
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8633825840079226,
+              "text": "{\n  \"obvious\": \"Slip behind the shelves and let rivals pass\",\n  \"option\": \"Seize Wyldfyre with the ward-cloth and brace for collapse\",\n  \"odd\": \"Follow the archivist's chalk marks down the service stair\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 221,
+                "total_tokens": 282
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3378072500054259,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The vault door thrums with a sigil-lock, counting down to reseal, and the objective is to recover Wyldfyre from the sealed archive before the ward collapses. The obvious option is to slip behind the shelves and let rivals pass, which is not a plausible action given the urgency of the situation. The odd option is to follow the archivist's chalk marks down",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 251,
+                "total_tokens": 351
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Rival seekers sweep the aisle with lanterns. You hear boots.",
+          "options": {
+            "obvious": "Slip behind the shelves and let rivals pass",
+            "option": "Bargain — offer rivals a share of lesser tomes",
+            "odd": "Topple a stack to block the lane and sprint through dust"
+          },
+          "selected": "Slip behind the shelves and let rivals pass",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.9106785420153756,
+              "text": "{\n  \"obvious\": \"Seize Wyldfyre with the ward-cloth and brace for collapse\",\n  \"option\": \"Follow the archivist's chalk marks down the service stair\",\n  \"odd\": \"Trace the sigils methodically and dispel the key glyph\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 60,
+                "prompt_tokens": 209,
+                "total_tokens": 269
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9532670830085408,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The archivist's chalk marks and sigils are likely to be the most effective method to recover Wyldfyre, as they are the only ones mentioned in the recent turns.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 253,
+                "total_tokens": 314
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.9344945420161821,
+              "text": "{\n  \"obvious\": \"Seize Wyldfyre with the ward-cloth and brace for collapse\",\n  \"option\": \"Follow the archivist's chalk marks down the service stair\",\n  \"odd\": \"Trace the sigils methodically and dispel the key glyph\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 64,
+                "prompt_tokens": 257,
+                "total_tokens": 321
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8103507090127096,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The archivist's chalk marks and sigils are likely to be the most effective method to recover Wyldfyre, as they are the only ones mentioned in the recent turns.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 253,
+                "total_tokens": 314
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Wyldfyre flares on the pedestal as stone shudders. The ward is failing.",
+          "options": {
+            "obvious": "Seize Wyldfyre with the ward-cloth and brace for collapse",
+            "option": "Anchor a rope to the balustrade and swing to the prize",
+            "odd": "Whisper Wyldfyre's name and beckon — let it come to you"
+          },
+          "selected": "Seize Wyldfyre with the ward-cloth and brace for collapse",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8140568340022583,
+              "text": "{\n  \"obvious\": \"Enter the archive and search for Wyldfyre\",\n  \"option\": \"Use a hidden key to bypass the sealed archive\",\n  \"odd\": \"Summon a portal to the surface and retrieve Wyldfyre\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 209,
+                "total_tokens": 262
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8690967080183327,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The options do not offer a clear path to recover Wyldfyre from the sealed archive before the ward collapses.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 246,
+                "total_tokens": 300
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8444107079994865,
+              "text": "{\n  \"obvious\": \"Enter the archive and retrieve Wyldfyre\",\n  \"option\": \"Use a hidden passage to bypass the wards\",\n  \"odd\": \"Summon a portal to the surface to retrieve Wyldfyre\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 55,
+                "prompt_tokens": 253,
+                "total_tokens": 308
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7684448329964653,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The options do not offer a clear path to retrieving Wyldfyre from the sealed archive before the ward collapses.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 244,
+                "total_tokens": 298
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Follow the archivist's chalk marks down the service stair",
+            "option": "Bribe the porter for the back ledger and pick the side door",
+            "odd": "Pry open the sealed dumbwaiter and ride it down humming"
+          },
+          "selected": "Follow the archivist's chalk marks down the service stair",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7558523750049062,
+              "text": "{\n  \"obvious\": \"Search the shelves for clues\",\n  \"option\": \"Use the key glyph to open the antechamber\",\n  \"odd\": \"Invoke the ward-cloth to create a portal\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 210,
+                "total_tokens": 256
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3977213749894872,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation. The objective is to recover Wyldfyre from the sealed archive before the ward collapses. The recent turns indicate that the antechamber is hidden beneath the library, and the only way to find it is to trace the sigils methodically and dispel the key glyph. The other options involve taking risks that are not aligned with the objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 95,
+                "prompt_tokens": 240,
+                "total_tokens": 335
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7348167919844855,
+              "text": "{\n  \"obvious\": \"Search the archives for clues\",\n  \"option\": \"Use a distraction to open the sealed archive\",\n  \"odd\": \"Forge a new sigil to bypass the ward\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 253,
+                "total_tokens": 301
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3019442500080913,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation. The objective is to recover Wyldfyre from the sealed archive before the ward collapses. The recent turns indicate that searching the archives for clues and using a distraction to open the sealed archive have failed, and forging a new sigil to bypass the ward is not a viable option as it would not help in recovering Wyldfyre.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 93,
+                "prompt_tokens": 238,
+                "total_tokens": 331
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "veiled-archive",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.025642499997047707,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Location: Undercity — Veiled Archive.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "scene": "goblin-ambush",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 40.290852292004274,
+      "turns": 11,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Drop low and flank through bracken to spot the trap",
+            "option": "Hurl a stone to spring the snare early",
+            "odd": "Stride openly, daring them to reveal themselves"
+          },
+          "selected": "Drop low and flank through bracken to spot the trap",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8585855420096777,
+              "text": "{\n  \"obvious\": \"Rally the party and prepare for the ambush\",\n  \"option\": \"Use a distraction to lure the goblins away\",\n  \"odd\": \"Summon a giant bird to attack the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 145,
+                "total_tokens": 198
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.2267888339993078,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation described. The road narrows, birds have gone silent, and the ambush is near. The options of rallying the party, using a distraction, or summoning a giant bird to attack the goblins do not seem to be the most logical or effective responses to the situation.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 79,
+                "prompt_tokens": 178,
+                "total_tokens": 257
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.6511625830025878,
+              "text": "{\n  \"obvious\": \"Rally the party\",\n  \"option\": \"Use a distraction\",\n  \"odd\": \"Sing a lullaby to the birds\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 191,
+                "total_tokens": 232
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1020184170047287,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation described. The road narrows and birds have gone silent, indicating a potential ambush. The options of rallying the party or using a distraction do not seem to be effective in this scenario. Singing a lullaby to the birds is not a plausible or effective strategy in this context.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 81,
+                "prompt_tokens": 166,
+                "total_tokens": 247
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Plant feet at the chokepoint and hold with shield",
+            "option": "Topple the cart to bar the pass",
+            "odd": "Charge the treeline screaming to scatter them"
+          },
+          "selected": "Plant feet at the chokepoint and hold with shield",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.6875226659758482,
+              "text": "{\n  \"obvious\": \"Attack the goblins directly\",\n  \"option\": \"Use a distraction to lure the goblins away\",\n  \"odd\": \"Create a diversion by pretending to be a decoy\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 161,
+                "total_tokens": 207
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.400923083012458,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the game. The objective is to hold the pass and not to attack the goblins directly, as that would likely result in the loss of the pass. The option to use a distraction to lure the goblins away is also not plausible, as it would not help in holding the pass. The option to create a diversion by pretending to be a decoy is also not",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 191,
+                "total_tokens": 291
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8174402079894207,
+              "text": "{\n  \"obvious\": \"Run for cover and wait for the goblins to pass\",\n  \"option\": \"Use a distraction to lure the goblins away\",\n  \"odd\": \"Use a magic item to temporarily alter the goblins' perception\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 58,
+                "prompt_tokens": 172,
+                "total_tokens": 230
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.2730695419886615,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective of the scenario. The objective is to hold the pass and not to run for cover or use a magic item to alter the goblins' perception. The option 'Use a distraction to lure the goblins away' is the most plausible as it would allow the party to escape the ambush and continue their journey to Tanglewood.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 92,
+                "prompt_tokens": 199,
+                "total_tokens": 291
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Challenge the war leader blade to blade",
+            "option": "Loose an arrow for the leader's knee and break morale",
+            "odd": "Offer single combat — stakes: the road"
+          },
+          "selected": "Challenge the war leader blade to blade",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8233169580053072,
+              "text": "{\n  \"obvious\": \"Attack the goblin chief with a melee weapon\",\n  \"option\": \"Use a ranged weapon to distract the goblin chief\",\n  \"odd\": \"Craft a decoy to lure the goblin chief away from the ambush\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 55,
+                "prompt_tokens": 187,
+                "total_tokens": 242
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9969884580059443,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The goblin chief is described as a hulking goblin, making melee weapons the most likely choice. The recent turn outcome suggests the use of a ranged weapon would be ineffective in this scenario.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 65,
+                "prompt_tokens": 226,
+                "total_tokens": 291
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8127206669887528,
+              "text": "{\n  \"obvious\": \"Attack the goblin chief with a melee weapon\",\n  \"option\": \"Use a ranged weapon to distract the goblin chief\",\n  \"odd\": \"Use a stealthy approach to bypass the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 233,
+                "total_tokens": 287
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3617709589889273,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The goblin chief is described as a hulking goblin, making a melee weapon attack more likely. The recent turn outcome of failure suggests the option 'Use a ranged weapon to distract the goblin chief' is not viable. The 'Use a stealthy approach to bypass the ambush' option is also not plausible as it would likely result in failure due to the goblin chief",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 221,
+                "total_tokens": 321
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The raiders waver. How do you seal the victory?",
+          "options": {
+            "obvious": "Dress the wounded and fortify the pass",
+            "option": "Pursue stragglers into the woods",
+            "odd": "Light the tar barrel and signal Tanglewood from the ridge"
+          },
+          "selected": "Dress the wounded and fortify the pass",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8034787079959642,
+              "text": "{\n  \"obvious\": \"Chase the raiders into the woods\",\n  \"option\": \"Use a distraction to lure the raiders away\",\n  \"odd\": \"Summon a small, friendly goblin to distract the raiders\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 199,
+                "total_tokens": 250
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9876028329890687,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and objective of surviving the ambush on the road to Tanglewood and holding the pass. The options do not offer viable strategies for sealing the victory against the threat of Goblin raiders.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 62,
+                "prompt_tokens": 234,
+                "total_tokens": 296
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8034497500048019,
+              "text": "{\n  \"obvious\": \"Run for cover behind a tree\",\n  \"option\": \"Use a rock to block the path of the goblin\",\n  \"odd\": \"Sing a lullaby to distract the goblin\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 241,
+                "total_tokens": 294
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7436810420185793,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to survive the ambush and hold the pass, not to distract the goblin or use a rock to block the path.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 52,
+                "prompt_tokens": 232,
+                "total_tokens": 284
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Drop low and flank through bracken to spot the trap",
+            "option": "Hurl a stone to spring the snare early",
+            "odd": "Stride openly, daring them to reveal themselves"
+          },
+          "selected": "Drop low and flank through bracken to spot the trap",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7609822909871582,
+              "text": "{\n  \"obvious\": \"Plant feet at the chokepoint and hold with shield\",\n  \"option\": \"Challenge the war leader blade to blade\",\n  \"odd\": \"Dress the wounded and fortify the pass\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 203,
+                "total_tokens": 251
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9098837499914225,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to survive the ambush and hold the pass, not to challenge the war leader blade to blade or dress the wounded and fortify the pass.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 235,
+                "total_tokens": 291
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7794781250122469,
+              "text": "{\n  \"obvious\": \"Challenge the war leader blade to blade\",\n  \"option\": \"Dress the wounded and fortify the pass\",\n  \"odd\": \"Plant feet at the chokepoint and hold with shield\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 52,
+                "prompt_tokens": 247,
+                "total_tokens": 299
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7594305410166271,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to survive the ambush and hold the pass, not to challenge the war leader or plant feet at the chokepoint.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 235,
+                "total_tokens": 286
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Plant feet at the chokepoint and hold with shield",
+            "option": "Topple the cart to bar the pass",
+            "odd": "Charge the treeline screaming to scatter them"
+          },
+          "selected": "Plant feet at the chokepoint and hold with shield",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7787020420073532,
+              "text": "{\n  \"obvious\": \"Challenge the war leader blade to blade\",\n  \"option\": \"Dress the wounded and fortify the pass\",\n  \"odd\": \"Drop low and flank through bracken to spot the trap\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 199,
+                "total_tokens": 249
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.0093027080001775,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to hold the pass, and dressing the wounded and fortifying the pass are the most likely actions to achieve this. The other options are less likely to be successful in the given context.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 65,
+                "prompt_tokens": 233,
+                "total_tokens": 298
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8290854999795556,
+              "text": "{\n  \"obvious\": \"Dress the wounded and fortify the pass\",\n  \"option\": \"Drop low and flank through bracken to spot the trap\",\n  \"odd\": \"Challenge the war leader blade to blade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 244,
+                "total_tokens": 298
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1171780000149738,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to hold the pass, and the recent turns indicate that the first option was successful. The second option involves a trap, which is not a plausible way to hold the pass. The third option involves a war leader, which is not relevant to the situation.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 79,
+                "prompt_tokens": 233,
+                "total_tokens": 312
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Challenge the war leader blade to blade",
+            "option": "Loose an arrow for the leader's knee and break morale",
+            "odd": "Offer single combat — stakes: the road"
+          },
+          "selected": "Challenge the war leader blade to blade",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8311484580044635,
+              "text": "{\n  \"obvious\": \"Dress the wounded and fortify the pass\",\n  \"option\": \"Drop low and flank through bracken to spot the trap\",\n  \"odd\": \"Plant feet at the chokepoint and hold with shield\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 207,
+                "total_tokens": 260
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8524055420130026,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The 'odd' option is the only one that could potentially succeed, but it is not the most logical choice in this scenario.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 244,
+                "total_tokens": 295
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.855248916981509,
+              "text": "{\n  \"obvious\": \"Dress the wounded and fortify the pass\",\n  \"option\": \"Plant feet at the chokepoint and hold with shield\",\n  \"odd\": \"Drop low and flank through bracken to spot the trap\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 57,
+                "prompt_tokens": 249,
+                "total_tokens": 306
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.745330916979583,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The 'odd' option is the only one that could potentially succeed, but it is not the most logical choice in this context.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 51,
+                "prompt_tokens": 244,
+                "total_tokens": 295
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The raiders waver. How do you seal the victory?",
+          "options": {
+            "obvious": "Dress the wounded and fortify the pass",
+            "option": "Pursue stragglers into the woods",
+            "odd": "Light the tar barrel and signal Tanglewood from the ridge"
+          },
+          "selected": "Dress the wounded and fortify the pass",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8906260840012692,
+              "text": "{\n  \"obvious\": \"Charge into the ambush and fight the raiders\",\n  \"option\": \"Use a distraction to lure the raiders away from the pass\",\n  \"odd\": \"Craft a magical beacon to guide the raiders away from the pass\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 199,
+                "total_tokens": 255
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.11301529101911,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation. The objective is to survive the ambush and hold the pass, not to charge into the ambush or use a magical beacon. The options suggest a direct confrontation with the raiders, which is not the best strategy in this scenario.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 71,
+                "prompt_tokens": 239,
+                "total_tokens": 310
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7463660420035012,
+              "text": "{\n  \"obvious\": \"Run for cover behind a tree\",\n  \"option\": \"Use a stone to block the path\",\n  \"odd\": \"Sing a lullaby to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 243,
+                "total_tokens": 292
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7318399999930989,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to survive the ambush and hold the pass, not to distract the goblins with a lullaby.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 228,
+                "total_tokens": 277
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Drop low and flank through bracken to spot the trap",
+            "option": "Hurl a stone to spring the snare early",
+            "odd": "Stride openly, daring them to reveal themselves"
+          },
+          "selected": "Drop low and flank through bracken to spot the trap",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8530994160100818,
+              "text": "{\n  \"obvious\": \"Charge into the ambush and fight to the death\",\n  \"option\": \"Use a distraction to lure the goblins away from the pass\",\n  \"odd\": \"Craft a magical shield to protect the pass from goblin attacks\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 55,
+                "prompt_tokens": 203,
+                "total_tokens": 258
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1476758329954464,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective. The objective is to survive the ambush and hold the pass, not to fight to the death or use a distraction to lure goblins away. The use of a magical shield to protect the pass is also not a viable option in this scenario.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 75,
+                "prompt_tokens": 242,
+                "total_tokens": 317
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8454009169945493,
+              "text": "{\n  \"obvious\": \"Plant feet at the chokepoint and hold with shield\",\n  \"option\": \"Use a distraction to lure goblins away\",\n  \"odd\": \"Sing a lullaby to soothe the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 55,
+                "prompt_tokens": 248,
+                "total_tokens": 303
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.799995957990177,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective of the ambush on the road to Tanglewood. The options do not offer a viable strategy to survive the ambush or hold the pass.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 238,
+                "total_tokens": 292
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Plant feet at the chokepoint and hold with shield",
+            "option": "Topple the cart to bar the pass",
+            "odd": "Charge the treeline screaming to scatter them"
+          },
+          "selected": "Plant feet at the chokepoint and hold with shield",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.7866460829973221,
+              "text": "{\n  \"obvious\": \"Challenge the war leader blade to blade\",\n  \"option\": \"Dress the wounded and fortify the pass\",\n  \"odd\": \"Drop low and flank through bracken to spot the trap\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 199,
+                "total_tokens": 249
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.89953312498983,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to hold the pass, and the recent turn outcome was failure. The options provided do not align with the outcome or the objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 233,
+                "total_tokens": 287
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7518803339917213,
+              "text": "{\n  \"obvious\": \"Challenge the war leader blade to blade\",\n  \"option\": \"Dress the wounded and fortify the pass\",\n  \"odd\": \"Drop low and flank through bracken to spot the trap\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 243,
+                "total_tokens": 293
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.716516667016549,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to hold the pass, and the recent turn outcome was failure. The options provided do not align with the outcome or the objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 233,
+                "total_tokens": 287
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Challenge the war leader blade to blade",
+            "option": "Loose an arrow for the leader's knee and break morale",
+            "odd": "Offer single combat — stakes: the road"
+          },
+          "selected": "Challenge the war leader blade to blade",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8764758750039618,
+              "text": "{\n  \"obvious\": \"Attack the goblin chief with a spear\",\n  \"option\": \"Use a bow to shoot arrows at the goblin chief\",\n  \"odd\": \"Invoke a magic spell to summon a giant bird to attack the goblin chief\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 207,
+                "total_tokens": 263
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.5135509159881622,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective. The goblin chief is described as a hulking goblin, and the objective is to survive the ambush and hold the pass. Using a bow to shoot arrows at the goblin chief would not be effective against such a large and powerful opponent. Additionally, the option to invoke a magic spell to summon a giant bird to attack the goblin chief is not a viable option",
+              "finish_reason": "length",
+              "usage": {
+                "completion_tokens": 100,
+                "prompt_tokens": 247,
+                "total_tokens": 347
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8275699579971842,
+              "text": "{\n  \"obvious\": \"Dress the wounded and fortify the pass\",\n  \"option\": \"Drop low and flank through bracken to spot the trap\",\n  \"odd\": \"Plant feet at the chokepoint and hold with shield\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 57,
+                "prompt_tokens": 218,
+                "total_tokens": 275
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1986650830076542,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The obvious option is a failure, and the odd option is a failure as well. The option 'Drop low and flank through bracken to spot the trap' is the only one that could potentially succeed, but it is not plausible given the context of the ambush and the goblin raiders.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 85,
+                "prompt_tokens": 244,
+                "total_tokens": 329
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "goblin-ambush",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.027826207980979234,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Survive the ambush on the road to Tanglewood and hold the pass. Location: Wilderlands — Tanglewood Road.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "scene": "starlit-heist",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 33.89594062499236,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Borrow a mask at the door and slip with the crowd",
+            "option": "Pose as entertainer and be waved past the watch",
+            "odd": "Scale the ivy to the balcony mid-toasts"
+          },
+          "selected": "Borrow a mask at the door and slip with the crowd",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8382601659977809,
+              "text": "{\n  \"obvious\": \"Enter through the back door\",\n  \"option\": \"Use a disguise to enter as a commoner\",\n  \"odd\": \"Invoke a magical portal from a nearby wizard\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 140,
+                "total_tokens": 188
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3852915829920676,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and objective. The masquerade doors are watched, and the objective is to lift the moon-sigil from the guildhouse during the masquerade. Using a disguise to enter as a commoner or invoking a magical portal from a nearby wizard would likely be detected by the city watch and sigil wards.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 87,
+                "prompt_tokens": 168,
+                "total_tokens": 255
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.7474744170031045,
+              "text": "{\n  \"obvious\": \"Enter through the back door\",\n  \"option\": \"Use a disguise to enter through the front door\",\n  \"odd\": \"Invoke a magical artifact to open the doors\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 188,
+                "total_tokens": 236
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9474863329960499,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the heist. The masquerade doors are watched, and the city watch is present. Using a disguise or invoking a magical artifact would likely be detected and would not be a viable option.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 67,
+                "prompt_tokens": 168,
+                "total_tokens": 235
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The guildhouse is a maze. The sigil could be anywhere.",
+          "options": {
+            "obvious": "Track footfalls to the vault — servants know the quiet stairs",
+            "option": "Lift a steward's keyring at the fountain",
+            "odd": "Follow the cats — they always know the warm vault"
+          },
+          "selected": "Track footfalls to the vault — servants know the quiet stairs",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8903030829969794,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil from the guildhouse during the masquerade\",\n  \"option\": \"Use a distraction to enter the guildhouse and steal the sigil\",\n  \"odd\": \"Invoke a magical artifact to open the guildhouse doors\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 163,
+                "total_tokens": 224
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8904911249992438,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the options provided do not align with this objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 208,
+                "total_tokens": 264
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.9194357500236947,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil from the guildhouse during the masquerade\",\n  \"option\": \"Use a distraction to enter the guildhouse unnoticed\",\n  \"odd\": \"Summon a ghost to guide the hero through the maze\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 209,
+                "total_tokens": 270
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8160400420019869,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the options provided do not align with this objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 204,
+                "total_tokens": 260
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The moon-sigil hangs in a lattice of light. One twitch triggers the alarm.",
+          "options": {
+            "obvious": "Breathe, read the ward threads, pluck them in sequence",
+            "option": "Flood the ward with moonlight via the skylight",
+            "odd": "Offer a drop of blood — old pacts open old locks"
+          },
+          "selected": "Breathe, read the ward threads, pluck them in sequence",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.9162121250119526,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil during the masquerade\",\n  \"option\": \"Use a distraction to lift the sigil while the city watch is distracted\",\n  \"odd\": \"Invoke a supernatural power to temporarily disable the sigil wards\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 59,
+                "prompt_tokens": 195,
+                "total_tokens": 254
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6066455419932026,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and do not assume success.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 31,
+                "prompt_tokens": 238,
+                "total_tokens": 269
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8034753329993691,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil\",\n  \"option\": \"Use a distraction to steal the moon-sigil\",\n  \"odd\": \"Invoke a magical artifact to steal the moon-sigil\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 217,
+                "total_tokens": 271
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9952306659833994,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the recent turns indicate that the objective was not achieved. The options provided do not offer plausible ways to achieve the objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 70,
+                "prompt_tokens": 229,
+                "total_tokens": 299
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Guards turn. You have seconds before the absence is noticed.",
+          "options": {
+            "obvious": "Melt into departing guests with sigil against your chest",
+            "option": "Swap sigil with a gilded forgery and stroll out",
+            "odd": "Toss sigil from window to your accomplice and vault after"
+          },
+          "selected": "Melt into departing guests with sigil against your chest",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8118725420208648,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the vault\",\n  \"option\": \"Use a distraction to lift the sigil\",\n  \"odd\": \"Invoke the moon's power to lift the sigil\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 215,
+                "total_tokens": 263
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6259831670031417,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the scenario.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 31,
+                "prompt_tokens": 247,
+                "total_tokens": 278
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.9765897920005955,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil from the guildhouse during the masquerade\",\n  \"option\": \"Use a disguise to slip into the guildhouse unnoticed\",\n  \"odd\": \"Invoke the city watch's superstition to distract them\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 63,
+                "prompt_tokens": 237,
+                "total_tokens": 300
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8564595000061672,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the options provided do not align with this objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 257,
+                "total_tokens": 313
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Borrow a mask at the door and slip with the crowd",
+            "option": "Pose as entertainer and be waved past the watch",
+            "odd": "Scale the ivy to the balcony mid-toasts"
+          },
+          "selected": "Borrow a mask at the door and slip with the crowd",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8979161670140456,
+              "text": "{\n  \"obvious\": \"Enter through the masquerade doors\",\n  \"option\": \"Use a disguise to enter through the servants\",\n  \"odd\": \"Steal a sigil from a departing guest and use it to bypass the wards\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 53,
+                "prompt_tokens": 214,
+                "total_tokens": 267
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1710092500143219,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and the objective of the heist. The masquerade doors are watched, and the only plausible option is to use a disguise to enter through the servants, as it is the only way to bypass the wards.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 251,
+                "total_tokens": 319
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.9630631670006551,
+              "text": "{\n  \"obvious\": \"Enter the guildhouse through the back door\",\n  \"option\": \"Use a disguise to enter the guildhouse through the back door\",\n  \"odd\": \"Steal the moon-sigil from the guildhouse through the back door\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 259,
+                "total_tokens": 320
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5308902079996187,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and do not assume success.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 31,
+                "prompt_tokens": 255,
+                "total_tokens": 286
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The guildhouse is a maze. The sigil could be anywhere.",
+          "options": {
+            "obvious": "Track footfalls to the vault — servants know the quiet stairs",
+            "option": "Lift a steward's keyring at the fountain",
+            "odd": "Follow the cats — they always know the warm vault"
+          },
+          "selected": "Track footfalls to the vault — servants know the quiet stairs",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 1.038427291001426,
+              "text": "{\n  \"obvious\": \"Breathe, read the ward threads, pluck them in sequence\",\n  \"option\": \"Melt into departing guests with sigil against your chest\",\n  \"odd\": \"Borrow a mask at the door and slip with the crowd\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 59,
+                "prompt_tokens": 210,
+                "total_tokens": 269
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.86925641700509,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The obvious option is a straightforward and logical action, while the odd option involves a risky and unlikely scenario.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 253,
+                "total_tokens": 299
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.9761525409994647,
+              "text": "{\n  \"obvious\": \"Melt into departing guests with sigil against your chest\",\n  \"option\": \"Borrow a mask at the door and slip with the crowd\",\n  \"odd\": \"Breathe, read the ward threads, pluck them in sequence\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 63,
+                "prompt_tokens": 247,
+                "total_tokens": 310
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1464258750202134,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. Borrowing a mask and slipping with the crowd is not a viable option in a maze-like environment with sigil wards. The obvious option, melting into departing guests with the sigil against your chest, is more plausible and successful.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 71,
+                "prompt_tokens": 253,
+                "total_tokens": 324
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The moon-sigil hangs in a lattice of light. One twitch triggers the alarm.",
+          "options": {
+            "obvious": "Breathe, read the ward threads, pluck them in sequence",
+            "option": "Flood the ward with moonlight via the skylight",
+            "odd": "Offer a drop of blood — old pacts open old locks"
+          },
+          "selected": "Breathe, read the ward threads, pluck them in sequence",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 1.084410665993346,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil from the vault\",\n  \"option\": \"Use a distraction to lift the sigil while the guards are distracted\",\n  \"odd\": \"Invoke a magical force to temporarily alter the moon's light to reveal the sigil\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 61,
+                "prompt_tokens": 217,
+                "total_tokens": 278
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7372811250097584,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and do not assume success.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 31,
+                "prompt_tokens": 262,
+                "total_tokens": 293
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 1.015548082999885,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil from the guildhouse during the masquerade\",\n  \"option\": \"Use a disguise to slip into the guildhouse unnoticed\",\n  \"odd\": \"Invoke a magical artifact to temporarily alter the moon's light\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 64,
+                "prompt_tokens": 239,
+                "total_tokens": 303
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8888487920048647,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options are not distinct or plausible given the situation. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the options provided do not align with this objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 56,
+                "prompt_tokens": 260,
+                "total_tokens": 316
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Guards turn. You have seconds before the absence is noticed.",
+          "options": {
+            "obvious": "Melt into departing guests with sigil against your chest",
+            "option": "Swap sigil with a gilded forgery and stroll out",
+            "odd": "Toss sigil from window to your accomplice and vault after"
+          },
+          "selected": "Melt into departing guests with sigil against your chest",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.9326988329994492,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the vault\",\n  \"option\": \"Use a distraction to lift the sigil\",\n  \"odd\": \"Invoke the moon's power to lift the sigil\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 215,
+                "total_tokens": 263
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.499694083002396,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and the objective of the scenario. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the options provided do not align with this objective. The options are either too obvious or too risky, and do not provide a plausible way to achieve the objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 85,
+                "prompt_tokens": 247,
+                "total_tokens": 332
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 1.2854106659942772,
+              "text": "{\n  \"obvious\": \"Steal the moon-sigil from the guildhouse during the masquerade\",\n  \"option\": \"Use a distraction to lift the sigil while the guards are distracted\",\n  \"odd\": \"Invoke the sigil's power to create a temporary illusion that distracts the guards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 72,
+                "prompt_tokens": 261,
+                "total_tokens": 333
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5982758329773787,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided are not distinct or plausible given the situation and do not assume success.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 31,
+                "prompt_tokens": 266,
+                "total_tokens": 297
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Borrow a mask at the door and slip with the crowd",
+            "option": "Pose as entertainer and be waved past the watch",
+            "odd": "Scale the ivy to the balcony mid-toasts"
+          },
+          "selected": "Borrow a mask at the door and slip with the crowd",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.9257500419917051,
+              "text": "{\n  \"obvious\": \"Enter through the back door\",\n  \"option\": \"Use a disguise to enter as a commoner\",\n  \"odd\": \"Invoke the guild's sigil to bypass the wards\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 214,
+                "total_tokens": 260
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.0755850829882547,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the heist. The guild's sigil is likely to be used to bypass wards, not invoked to bypass them.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 52,
+                "prompt_tokens": 244,
+                "total_tokens": 296
+              },
+              "kind": "judge"
+            },
+            {
+              "seconds": 0.8622290829953272,
+              "text": "{\n  \"obvious\": \"Enter through the back door\",\n  \"option\": \"Use a disguise to enter as a commoner\",\n  \"odd\": \"Invoke the sigil to bypass the wards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 257,
+                "total_tokens": 305
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.3587680410128087,
+              "text": "{\n  \"accept\": false,\n  \"reason\": \"The options provided do not seem plausible given the situation and the objective of the heist. The options are not distinct or plausible in the context of the masquerade and the guildhouse. The objective is to lift the moon-sigil from the guildhouse during the masquerade, and the options provided do not align with this objective.\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 83,
+                "prompt_tokens": 242,
+                "total_tokens": 325
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "starlit-heist",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.030957584007410333,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Lift the moon-sigil from the guildhouse during the masquerade. Location: Everspire — Guildhouse.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

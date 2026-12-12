@@ -3,6 +3,17 @@
 from __future__ import annotations
 
 SCENE_TEMPLATES: dict[str, dict[str, object]] = {
+    "goblin-gangsters": {
+        "scene_id": "scene-goblin-gangsters",
+        "title": "Goblin Gangsters",
+        "objective": "A seeded assignment from Don Bignose",
+        "location": "The city",
+        "patron": "Don Bignose",
+        "threat": "A complication",
+        "segments": 6,
+        "beats": ["Find a lead", "Approach the objective", "Complete the objective"],
+        "cast": [],
+    },
     "veiled-archive": {
         "scene_id": "scene-veiled-archive",
         "title": "The Veiled Archive",

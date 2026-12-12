@@ -16,7 +16,14 @@ def cmd_demo(args: argparse.Namespace) -> None:
     from .engine import AdventureEngine
 
     eng = AdventureEngine()
-    g = eng.create_game(template_id=args.template, actor=args.actor, seed=args.seed, segments=args.segments)
+    g = eng.create_game(
+        template_id=args.template,
+        actor=args.actor,
+        seed=args.seed,
+        segments=args.segments,
+        oracle_mode=args.oracle,
+        bundle_root=args.bundle or None,
+    )
     print(f"Scene: {g.scene.title} — {g.scene.objective}  seed={g.seed}  game={g.game_id}")
     print(f"Clock: {g.clock()}")
     # auto-play a few turns deterministically picking obvious unless --random
@@ -50,6 +57,12 @@ def cmd_demo(args: argparse.Namespace) -> None:
     print(g.story_text())
     print("\n=== TURNS (json) ===")
     print(json.dumps(g.turns_view(), indent=2))
+    if args.export:
+        from pathlib import Path
+
+        output = Path(args.export)
+        output.write_text(json.dumps(eng.to_dict(g), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"\nExported playthrough to {output}")
 
 
 def main() -> None:
@@ -62,7 +75,14 @@ def main() -> None:
     s.add_argument("--seed", type=int, default=42)
 
     d = sub.add_parser("demo", help="Headless demo of loop (no browser)")
-    d.add_argument("--template", default="veiled-archive", choices=["veiled-archive", "goblin-ambush", "starlit-heist"])
+    d.add_argument(
+        "--template",
+        default="veiled-archive",
+        choices=["veiled-archive", "goblin-ambush", "starlit-heist", "goblin-gangsters"],
+    )
+    d.add_argument("--oracle", choices=["template", "tce"], default="template")
+    d.add_argument("--export", default="", help="Write the playthrough and TCE journal to JSON")
+    d.add_argument("--bundle", default="", help="Write a canonical campaign event log in this directory")
     d.add_argument("--actor", default="Elaria")
     d.add_argument("--seed", type=int, default=42)
     d.add_argument("--segments", type=int, default=6)

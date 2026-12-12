@@ -6,8 +6,11 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
+# Virtual environments and local credentials
 .venv
+.env
+.env.*
+!.env.example
 
 # reference paper - keep synthesis md, not the pdf
 *.pdf

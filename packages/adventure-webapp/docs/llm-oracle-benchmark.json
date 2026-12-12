@@ -1,0 +1,1559 @@
+{
+  "model": "/tmp/dnd-qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "server": "llama-server",
+  "scenes": [
+    "veiled-archive",
+    "goblin-ambush",
+    "starlit-heist"
+  ],
+  "seeds": 1,
+  "turns_per_game": 12,
+  "segments": 6,
+  "seed_start": 42,
+  "startup_seconds": 0.5239400840073358,
+  "warmup": {
+    "seconds": 0.33068079201621003,
+    "text": "{\n  \"word\": \"AI\"\n}\n",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 34,
+      "total_tokens": 48
+    }
+  },
+  "batch_wall_seconds": 61.01123087501037,
+  "overall_seconds_including_startup_warmup": 61.86599612500868,
+  "games": [
+    {
+      "scene": "veiled-archive",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 15.216833707992919,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Search the library for clues",
+            "option": "Use a hidden map to navigate",
+            "odd": "Invoke a random artifact to bypass the wards"
+          },
+          "selected": "Search the library for clues",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.7909965419967193,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Use a hidden map to navigate\",\n  \"odd\": \"Invoke a random artifact to bypass the wards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 159,
+                "total_tokens": 204
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6627047499932814,
+              "text": "{\"accept\": true, \"reason\": \"All options are plausible and do not assume success.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 180,
+                "total_tokens": 201
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The vault door thrums with a sigil-lock, counting down to reseal.",
+          "options": {
+            "obvious": "Search the library for clues",
+            "option": "Use the sigil to bypass the lock",
+            "odd": "Summon a portal to the surface"
+          },
+          "selected": "Search the library for clues",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8171164999948815,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Use the sigil to bypass the lock\",\n  \"odd\": \"Summon a portal to the surface\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 175,
+                "total_tokens": 216
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5227803330053575,
+              "text": "{\"accept\": true, \"reason\": \"All options are plausible and distinct given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 196,
+                "total_tokens": 217
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Rival seekers sweep the aisle with lanterns. You hear boots.",
+          "options": {
+            "obvious": "Slip behind the shelves and let rivals pass",
+            "option": "Bargain — offer rivals a share of lesser tomes",
+            "odd": "Topple a stack to block the lane and sprint through dust"
+          },
+          "selected": "Slip behind the shelves and let rivals pass",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.837914666015422,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the library for clues\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 187,
+                "total_tokens": 228
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7749152090109419,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the library for clues\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 203,
+                "total_tokens": 244
+              },
+              "kind": "generation"
+            }
+          ]
+        },
+        {
+          "situation": "Wyldfyre flares on the pedestal as stone shudders. The ward is failing.",
+          "options": {
+            "obvious": "Seize Wyldfyre with the ward-cloth and brace for collapse",
+            "option": "Anchor a rope to the balustrade and swing to the prize",
+            "odd": "Whisper Wyldfyre's name and beckon — let it come to you"
+          },
+          "selected": "Seize Wyldfyre with the ward-cloth and brace for collapse",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.8201176669972483,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the library for clues\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 213,
+                "total_tokens": 254
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8313855830056127,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Use a distraction to lure rivals away\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 43,
+                "prompt_tokens": 229,
+                "total_tokens": 272
+              },
+              "kind": "generation"
+            }
+          ]
+        },
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Search the library for clues",
+            "option": "Slip behind the shelves and let rivals pass",
+            "odd": "Use a distraction to open the antechamber"
+          },
+          "selected": "Search the library for clues",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.9208554580109194,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Slip behind the shelves and let rivals pass\",\n  \"odd\": \"Use a distraction to open the antechamber\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 220,
+                "total_tokens": 265
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6425505830266047,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 245,
+                "total_tokens": 266
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The vault door thrums with a sigil-lock, counting down to reseal.",
+          "options": {
+            "obvious": "Search the library for clues",
+            "option": "Use the sigil-lock to bypass the vault door",
+            "odd": "Invoke a hidden portal to teleport to the archive"
+          },
+          "selected": "Search the library for clues",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.9809815839980729,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Use the sigil-lock to bypass the vault door\",\n  \"odd\": \"Invoke a hidden portal to teleport to the archive\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 221,
+                "total_tokens": 271
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5939942090190016,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 247,
+                "total_tokens": 268
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Rival seekers sweep the aisle with lanterns. You hear boots.",
+          "options": {
+            "obvious": "Search the library for clues",
+            "option": "Use a hidden key to bypass the sealed archive",
+            "odd": "Summon a small, enchanted creature to distract rival seekers"
+          },
+          "selected": "Search the library for clues",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8164647500088904,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the library for clues\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 213,
+                "total_tokens": 254
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8408676249964628,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Use a hidden key to bypass the sealed archive\",\n  \"odd\": \"Summon a small, enchanted creature to distract rival seekers\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 50,
+                "prompt_tokens": 229,
+                "total_tokens": 279
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6668322080222424,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 239,
+                "total_tokens": 260
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Wyldfyre flares on the pedestal as stone shudders. The ward is failing.",
+          "options": {
+            "obvious": "Search the archives for clues",
+            "option": "Use a hidden key to bypass the wards",
+            "odd": "Summon a powerful artifact to break the wards"
+          },
+          "selected": "Search the archives for clues",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8531770000117831,
+              "text": "{\n  \"obvious\": \"Search the library for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the library for clues\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 209,
+                "total_tokens": 250
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7948586660204455,
+              "text": "{\n  \"obvious\": \"Search the archives for clues\",\n  \"option\": \"Use a hidden key to bypass the wards\",\n  \"odd\": \"Summon a powerful artifact to break the wards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 225,
+                "total_tokens": 272
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.559366500005126,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 232,
+                "total_tokens": 253
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+          "options": {
+            "obvious": "Follow the archivist's chalk marks down the service stair",
+            "option": "Bribe the porter for the back ledger and pick the side door",
+            "odd": "Pry open the sealed dumbwaiter and ride it down humming"
+          },
+          "selected": "Follow the archivist's chalk marks down the service stair",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 0.763154125015717,
+              "text": "{\n  \"obvious\": \"Search the archives for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the archives for clues\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 37,
+                "prompt_tokens": 206,
+                "total_tokens": 243
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7156045000010636,
+              "text": "{\n  \"obvious\": \"Search the archives for clues\",\n  \"option\": \"Search the library for clues\",\n  \"odd\": \"Search the archives for clues\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 41,
+                "prompt_tokens": 222,
+                "total_tokens": 263
+              },
+              "kind": "generation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "veiled-archive",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.03541212499840185,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Location: Undercity — Veiled Archive.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Complication: Collapsing wards / rival seekers. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "scene": "goblin-ambush",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 23.217161584005225,
+      "turns": 11,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Invoke a natural phenomenon to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.9160705840040464,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Invoke a natural phenomenon to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 162,
+                "total_tokens": 209
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7923652089957613,
+              "text": "{\"accept\": true, \"reason\": \"The options are plausible and distinct given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 185,
+                "total_tokens": 206
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small, enchanted animal to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8937066250073258,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small, enchanted animal to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 170,
+                "total_tokens": 219
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.48445254197577015,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 195,
+                "total_tokens": 216
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden dagger to stab the goblin chief",
+            "odd": "Use a small, enchanted whistle to summon a nearby goblin to assist"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.7220923329878133,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 38,
+                "prompt_tokens": 190,
+                "total_tokens": 228
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9168630829954054,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden dagger to stab the goblin chief\",\n  \"odd\": \"Use a small, enchanted whistle to summon a nearby goblin to assist\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 206,
+                "total_tokens": 260
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5723325829894748,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 220,
+                "total_tokens": 241
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The raiders waver. How do you seal the victory?",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small, enchanted animal to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.845828999998048,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 38,
+                "prompt_tokens": 199,
+                "total_tokens": 237
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9163140829768963,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small, enchanted animal to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 215,
+                "total_tokens": 264
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5706651670043357,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 224,
+                "total_tokens": 245
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small, enchanted bird to guide them"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.7579638340102974,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 34,
+                "prompt_tokens": 206,
+                "total_tokens": 240
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8389647500007413,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small, enchanted bird to guide them\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 222,
+                "total_tokens": 269
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5999773329822347,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 229,
+                "total_tokens": 250
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small, enchanted animal to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8180818330147304,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 38,
+                "prompt_tokens": 200,
+                "total_tokens": 238
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9152046249946579,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small, enchanted animal to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 216,
+                "total_tokens": 265
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6000974999915343,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 225,
+                "total_tokens": 246
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden dagger to stab the goblin chief",
+            "odd": "Use a small, enchanted whistle to summon a nearby goblin to assist"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8044161249999888,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 38,
+                "prompt_tokens": 205,
+                "total_tokens": 243
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9379033750155941,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden dagger to stab the goblin chief\",\n  \"odd\": \"Use a small, enchanted whistle to summon a nearby goblin to assist\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 221,
+                "total_tokens": 275
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5921122920117341,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 235,
+                "total_tokens": 256
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The raiders waver. How do you seal the victory?",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small, enchanted animal to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8102209589851554,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 38,
+                "prompt_tokens": 199,
+                "total_tokens": 237
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.8560517499863636,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small, enchanted animal to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 215,
+                "total_tokens": 264
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.59416541698738,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 224,
+                "total_tokens": 245
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The road narrows — birds have gone silent. The ambush is near.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small animal to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.0633193340036087,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a distraction to lure the goblins away\",\n  \"odd\": \"Use a distraction to lure the goblins away\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 206,
+                "total_tokens": 254
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.820573290984612,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small animal to distract the goblins\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 47,
+                "prompt_tokens": 222,
+                "total_tokens": 269
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5850954170164187,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 229,
+                "total_tokens": 250
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Goblins spill from cover. The pass will be lost unless held.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden path to avoid the ambush",
+            "odd": "Summon a small, enchanted animal to distract the goblins"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.9223154170031194,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden path to avoid the ambush\",\n  \"odd\": \"Summon a small, enchanted animal to distract the goblins\"\n}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 200,
+                "total_tokens": 245
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.5901520000188611,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 225,
+                "total_tokens": 246
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "A hulking goblin chief bangs drum and blade. Break him and they rout.",
+          "options": {
+            "obvious": "Charge into the ambush",
+            "option": "Use a hidden dagger to stab the goblin chief",
+            "odd": "Use a small, enchanted whistle to summon a nearby goblin to assist"
+          },
+          "selected": "Charge into the ambush",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.8427307499805465,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Charge into the ambush\",\n  \"odd\": \"Charge into the ambush\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 38,
+                "prompt_tokens": 205,
+                "total_tokens": 243
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.9997162090148777,
+              "text": "{\n  \"obvious\": \"Charge into the ambush\",\n  \"option\": \"Use a hidden dagger to stab the goblin chief\",\n  \"odd\": \"Use a small, enchanted whistle to summon a nearby goblin to assist\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 54,
+                "prompt_tokens": 221,
+                "total_tokens": 275
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6248517500062007,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 235,
+                "total_tokens": 256
+              },
+              "kind": "judge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "goblin-ambush",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.029042165988357738,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Survive the ambush on the road to Tanglewood and hold the pass. Location: Wilderlands — Tanglewood Road.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Survive the ambush on the road to Tanglewood and hold the pass. Complication: Goblin raiders. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "scene": "starlit-heist",
+      "seed": 42,
+      "mode": "llm_judge",
+      "seconds": 22.489462541998364,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Enter through the back door",
+            "option": "Use a disguise to slip past the guards",
+            "odd": "Invoke a hidden sigil to bypass the wards"
+          },
+          "selected": "Enter through the back door",
+          "outcome": "success",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.9642347079934552,
+              "text": "{\n  \"obvious\": \"Enter through the back door\",\n  \"option\": \"Use a disguise to slip past the guards\",\n  \"odd\": \"Invoke a hidden sigil to bypass the wards\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 157,
+                "total_tokens": 205
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6895002919773106,
+              "text": "{\"accept\": true, \"reason\": \"All options are plausible and distinct given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 181,
+                "total_tokens": 202
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The guildhouse is a maze. The sigil could be anywhere.",
+          "options": {
+            "obvious": "Steal the sigil from the guildhall during the masquerade",
+            "option": "Use a disguise to slip past the city watch",
+            "odd": "Invoke a rare, ancient spell to temporarily alter the sigil's location"
+          },
+          "selected": "Steal the sigil from the guildhall during the masquerade",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 0.9216547909891233,
+              "text": "{\n  \"obvious\": \"Enter through the back door\",\n  \"option\": \"Use a distraction to enter through the back door\",\n  \"odd\": \"Use a distraction to enter through the back door\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 173,
+                "total_tokens": 222
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.1348136250162497,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Use a disguise to slip past the city watch\",\n  \"odd\": \"Invoke a rare, ancient spell to temporarily alter the sigil's location\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 63,
+                "prompt_tokens": 189,
+                "total_tokens": 252
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6220752079971135,
+              "text": "{\"accept\": true, \"reason\": \"All options are plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 19,
+                "prompt_tokens": 212,
+                "total_tokens": 231
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The moon-sigil hangs in a lattice of light. One twitch triggers the alarm.",
+          "options": {
+            "obvious": "Steal the sigil from the guildhall during the masquerade",
+            "option": "Use a distraction to enter through the back door",
+            "odd": "Invoke a rare, unregistered sigil-breaking spell"
+          },
+          "selected": "Steal the sigil from the guildhall during the masquerade",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.240108958008932,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Use a distraction to enter through the back door\",\n  \"odd\": \"Invoke a rare, unregistered sigil-breaking spell\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 59,
+                "prompt_tokens": 202,
+                "total_tokens": 261
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6009898750053253,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 237,
+                "total_tokens": 258
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Guards turn. You have seconds before the absence is noticed.",
+          "options": {
+            "obvious": "Melt into departing guests with sigil against your chest",
+            "option": "Swap sigil with a gilded forgery and stroll out",
+            "odd": "Toss sigil from window to your accomplice and vault after"
+          },
+          "selected": "Melt into departing guests with sigil against your chest",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 1.2762057920044754,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 222,
+                "total_tokens": 290
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.236550041998271,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 238,
+                "total_tokens": 306
+              },
+              "kind": "generation"
+            }
+          ]
+        },
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Borrow a mask at the door and slip with the crowd",
+            "option": "Pose as entertainer and be waved past the watch",
+            "odd": "Scale the ivy to the balcony mid-toasts"
+          },
+          "selected": "Borrow a mask at the door and slip with the crowd",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 1.4935594999988098,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Melt into departing guests with sigil against your chest\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 65,
+                "prompt_tokens": 228,
+                "total_tokens": 293
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.2681831250083633,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 244,
+                "total_tokens": 312
+              },
+              "kind": "generation"
+            }
+          ]
+        },
+        {
+          "situation": "The guildhouse is a maze. The sigil could be anywhere.",
+          "options": {
+            "obvious": "Steal the sigil from the guildhall during the masquerade",
+            "option": "Melt into departing guests with sigil against your chest",
+            "odd": "Borrow a mask at the door and slip with the crowd"
+          },
+          "selected": "Steal the sigil from the guildhall during the masquerade",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.3334656670049299,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Melt into departing guests with sigil against your chest\",\n  \"odd\": \"Borrow a mask at the door and slip with the crowd\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 63,
+                "prompt_tokens": 227,
+                "total_tokens": 290
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.7335962080105674,
+              "text": "{\"accept\": true, \"reason\": \"The options are distinct and plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 21,
+                "prompt_tokens": 266,
+                "total_tokens": 287
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "The moon-sigil hangs in a lattice of light. One twitch triggers the alarm.",
+          "options": {
+            "obvious": "Steal the sigil from the guildhall during the masquerade",
+            "option": "Borrow a mask at the door and slip with the crowd",
+            "odd": "Melt into departing guests with sigil against your chest"
+          },
+          "selected": "Steal the sigil from the guildhall during the masquerade",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": [
+            {
+              "seconds": 1.476194666000083,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 231,
+                "total_tokens": 299
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.171299417008413,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Borrow a mask at the door and slip with the crowd\",\n  \"odd\": \"Melt into departing guests with sigil against your chest\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 63,
+                "prompt_tokens": 247,
+                "total_tokens": 310
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 0.6713584589888342,
+              "text": "{\"accept\": true, \"reason\": \"Both options are plausible given the situation.\"}",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 19,
+                "prompt_tokens": 270,
+                "total_tokens": 289
+              },
+              "kind": "judge"
+            }
+          ]
+        },
+        {
+          "situation": "Guards turn. You have seconds before the absence is noticed.",
+          "options": {
+            "obvious": "Melt into departing guests with sigil against your chest",
+            "option": "Swap sigil with a gilded forgery and stroll out",
+            "odd": "Toss sigil from window to your accomplice and vault after"
+          },
+          "selected": "Melt into departing guests with sigil against your chest",
+          "outcome": "failure",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 1.4341193329892121,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 229,
+                "total_tokens": 297
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.28890466701705,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 245,
+                "total_tokens": 313
+              },
+              "kind": "generation"
+            }
+          ]
+        },
+        {
+          "situation": "The masquerade doors are watched. How do you enter?",
+          "options": {
+            "obvious": "Borrow a mask at the door and slip with the crowd",
+            "option": "Pose as entertainer and be waved past the watch",
+            "odd": "Scale the ivy to the balcony mid-toasts"
+          },
+          "selected": "Borrow a mask at the door and slip with the crowd",
+          "outcome": "success",
+          "fallback": true,
+          "calls": [
+            {
+              "seconds": 1.573471542011248,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 228,
+                "total_tokens": 296
+              },
+              "kind": "generation"
+            },
+            {
+              "seconds": 1.35112179198768,
+              "text": "{\n  \"obvious\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"option\": \"Steal the sigil from the guildhall during the masquerade\",\n  \"odd\": \"Steal the sigil from the guildhall during the masquerade\"\n}\n",
+              "finish_reason": "stop",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 244,
+                "total_tokens": 312
+              },
+              "kind": "generation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "starlit-heist",
+      "seed": 42,
+      "mode": "tce",
+      "seconds": 0.022508124995511025,
+      "turns": 9,
+      "completed": true,
+      "records": [
+        {
+          "situation": "Find a lead for the objective: Lift the moon-sigil from the guildhouse during the masquerade. Location: Everspire — Guildhouse.",
+          "options": {
+            "obvious": "The hero attempts the lead using the contacts.",
+            "option": "The hero attempts the lead using the records.",
+            "odd": "The hero attempts the lead using the surveillance."
+          },
+          "selected": "The hero attempts the lead using the contacts.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the stealth.",
+            "option": "The hero attempts the obstacle using the negotiation.",
+            "odd": "The hero attempts the obstacle using the force."
+          },
+          "selected": "The hero attempts the obstacle using the stealth.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the negotiation.",
+            "option": "The hero attempts the obstacle using the force.",
+            "odd": "The hero attempts the obstacle using the distraction."
+          },
+          "selected": "The hero attempts the obstacle using the negotiation.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Approach the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the obstacle using the force.",
+            "option": "The hero attempts the obstacle using the distraction.",
+            "odd": "The hero attempts the obstacle using the reconnaissance."
+          },
+          "selected": "The hero attempts the obstacle using the force.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards.",
+          "options": {
+            "obvious": "The hero attempts the mission using the direct_action.",
+            "option": "The hero attempts the mission using the deception.",
+            "odd": "The hero attempts the mission using the subterfuge."
+          },
+          "selected": "The hero attempts the mission using the direct_action.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 1.",
+          "options": {
+            "obvious": "The hero attempts the mission using the deception.",
+            "option": "The hero attempts the mission using the subterfuge.",
+            "odd": "The hero attempts the mission using the diversion."
+          },
+          "selected": "The hero attempts the mission using the deception.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 2.",
+          "options": {
+            "obvious": "The hero attempts the mission using the subterfuge.",
+            "option": "The hero attempts the mission using the diversion.",
+            "odd": "The hero attempts the mission using the preparation."
+          },
+          "selected": "The hero attempts the mission using the subterfuge.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 3.",
+          "options": {
+            "obvious": "The hero attempts the mission using the diversion.",
+            "option": "The hero attempts the mission using the preparation.",
+            "odd": "The hero attempts the mission using the teamwork."
+          },
+          "selected": "The hero attempts the mission using the diversion.",
+          "outcome": "failure",
+          "fallback": false,
+          "calls": []
+        },
+        {
+          "situation": "Attempt to complete the objective: Lift the moon-sigil from the guildhouse during the masquerade. Complication: City watch + sigil wards. Failed attempts: 4.",
+          "options": {
+            "obvious": "The hero attempts the mission using the preparation.",
+            "option": "The hero attempts the mission using the teamwork.",
+            "odd": "The hero attempts the mission using the direct_action."
+          },
+          "selected": "The hero attempts the mission using the preparation.",
+          "outcome": "success",
+          "fallback": false,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

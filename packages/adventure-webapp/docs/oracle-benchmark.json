@@ -1,0 +1,77 @@
+{
+  "method": {
+    "templates": [
+      "veiled-archive",
+      "goblin-ambush",
+      "starlit-heist"
+    ],
+    "seeds": 200,
+    "max_turns": 12,
+    "pick": "obvious, manually forced",
+    "timed": "in-process game creation and play; no HTTP, persistent log, or external model",
+    "python": "3.14.3",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O"
+  },
+  "modes": {
+    "template": {
+      "games": 600,
+      "turns": 5228,
+      "completed": 482,
+      "median_game_ms": 1.014083,
+      "p95_game_ms": 1.49475,
+      "total_ms_per_turn_including_setup": 0.11703119261667941,
+      "mean_distinct_choices_per_game": 11.965,
+      "mean_distinct_situations_per_game": 3.9883333333333333,
+      "outcomes": {
+        "partial": 1770,
+        "failure": 2645,
+        "success": 813
+      },
+      "failure_followed_by": {
+        "different": 2645
+      }
+    },
+    "tce": {
+      "games": 600,
+      "turns": 5403,
+      "completed": 480,
+      "median_game_ms": 12.2535415,
+      "p95_game_ms": 18.639333,
+      "total_ms_per_turn_including_setup": 1.3976450734776975,
+      "mean_distinct_choices_per_game": 12.575,
+      "mean_distinct_situations_per_game": 7.43,
+      "outcomes": {
+        "partial": 1845,
+        "failure": 2730,
+        "success": 828
+      },
+      "failure_followed_by": {
+        "same": 2730
+      }
+    }
+  },
+  "samples": {
+    "template": {
+      "situation": "The antechamber is hidden somewhere beneath the library. How do you find it?",
+      "choices": {
+        "obvious": "Follow the archivist's chalk marks down the service stair",
+        "option": "Bribe the porter for the back ledger and pick the side door",
+        "odd": "Pry open the sealed dumbwaiter and ride it down humming"
+      },
+      "choice_descriptions": {}
+    },
+    "tce": {
+      "situation": "Find a lead for the objective: Recover Wyldfyre from the sealed archive before the ward collapses. Location: Undercity — Veiled Archive.",
+      "choices": {
+        "obvious": "The hero attempts the lead using the contacts.",
+        "option": "The hero attempts the lead using the records.",
+        "odd": "The hero attempts the lead using the surveillance."
+      },
+      "choice_descriptions": {
+        "obvious": "Look for contacts who know about the objective: Recover Wyldfyre from the sealed archive before the ward collapses.",
+        "option": "Search available records for a lead on the objective: Recover Wyldfyre from the sealed archive before the ward collapses.",
+        "odd": "Watch Undercity — Veiled Archive for a lead on the objective: Recover Wyldfyre from the sealed archive before the ward collapses."
+      }
+    }
+  }
+}
