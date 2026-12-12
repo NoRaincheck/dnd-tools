@@ -39,3 +39,21 @@ uv run python scripts/benchmark_controlled_oracle.py --seeds 200
 ```
 
 The opt-in path parses and validates a limited controlled language, updates stage state from the existing action rolls, and exports the TCE journal with the playthrough. The Goblin Gangsters assignment uses four tables from the supplied PDF, but resolution still uses fused's rules. See the [report](docs/oracle-report.md) for measured results, replay, dictionary coverage, and important limitations. The default authored path remains available.
+
+## Automatic campaign API
+
+The standalone, single-hero Tricube baselines are also available without the scene loop:
+
+```bash
+curl -s http://127.0.0.1:8000/api/campaigns/dead-of-winter/auto \
+  -H 'Content-Type: application/json' \
+  -d '{"seed":42,"character":{"name":"Alex","trait":"brawny","style":"ranged"},"options":{"spend_benefits":true}}'
+
+curl -s http://127.0.0.1:8000/api/campaigns/goblin-gangsters/auto \
+  -H 'Content-Type: application/json' \
+  -d '{"seed":42,"character":{"name":"Chip","trait":"crafty"},"options":{"difficulty":5,"matching_methods":["contacts"]}}'
+```
+
+Both endpoints accept an optional `flavor` object using the corresponding example JSON format. The default `view` is `player`, a bounded, non-replayable projection; `"view":"full"` returns the complete record and modeled TCE world. These endpoints are synchronous and do not create a resumable session. The Goblin runner stops at its configurable `max_turns` (1–500) and reports a turn limit separately from completion. The routes do not infer perk, quirk, danger, or concept applicability from a character description; provide the explicit options as needed. Both are prototypes and preserve the documented [campaign limitations](../../ref/campaigns/README.md). The player view is not an access-control boundary: authored prose is not filtered, and the full view is available to callers.
+
+The web page also has a **Run a campaign automatically** section. It can run either standalone baseline, select a character trait (and Dead of Winter style), set explicit out-of-concept challenges, opt into complication responses and benefit use, and load an optional flavour JSON file. The page displays the bounded player projection and its recorded outcomes. For Goblin Gangsters, expand **Goblin action rulings** to set difficulty and select methods that match the trait, fall outside the concept, or are dangerous. Unselected methods use the baseline two dice and no dangerous resolve loss. Perk and quirk decisions remain available through the interactive CLI, not the automatic web form. The page does not create a persistent or interactive campaign session.

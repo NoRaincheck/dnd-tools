@@ -26,6 +26,8 @@ The goblin ambush uses authored facts and a special-purpose combat context in `p
 
 Fused has a JSONL event writer and a rebuildable SQLite event projection. The existing projection indexes event records; it is not yet a fact graph or a general TCE world projection. Logging can be ephemeral when no durable bundle is requested. Do not claim end-to-end event-sourced recovery merely because the TCE journal can be replayed.
 
+The standalone campaign runners apply this separation to authored scenarios. Seeded tables propose prompts. Validated flavour configuration can establish features, constrain approaches, and specify the state changes that follow a roll. The TCE journal records accepted attempts and effects. The saved campaign record also carries the challenge inputs and dice so replay can verify the modeled resolution and rebuild the world. See [campaign references and configuration](../ref/campaigns/README.md).
+
 ## Facts, events and knowledge
 
 | Concept | Example | Purpose |

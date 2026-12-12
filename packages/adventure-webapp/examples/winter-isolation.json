@@ -1,0 +1,128 @@
+{
+  "threats": [
+    "escaped specimens",
+    "hostile machines",
+    "unknown predators",
+    "infected explorers",
+    "subterranean creatures",
+    "shapeshifting hunters"
+  ],
+  "situation": [
+    "a distress beacon",
+    "a damaged vehicle",
+    "an unusual light",
+    "an interrupted radio call",
+    "a missing researcher",
+    "a frightened technician"
+  ],
+  "location": [
+    "a weather station",
+    "a snowbound track",
+    "a research vessel",
+    "an abandoned laboratory",
+    "a frozen river",
+    "an ice tunnel"
+  ],
+  "complication": [
+    "a sabotaged generator",
+    "a second predator",
+    "a whiteout",
+    "a stranded team",
+    "a frightened crowd",
+    "an armed expedition"
+  ],
+  "descriptions": {
+    "horrifying reveal": "A creature emerges from the darkness near the station."
+  },
+  "outcomes": {
+    "clue trail": [
+      "The hero finds evidence; its nature is unspecified.",
+      "The hero finds no evidence on the trail."
+    ]
+  },
+  "responses": [
+    {
+      "attempt": "Try to restore the sabotaged generator.",
+      "success": "The hero gets the generator working.",
+      "failure": "The generator remains out of service.",
+      "challenge": {
+        "difficulty": 4,
+        "dangerous": false,
+        "approaches": [
+          "crafty"
+        ]
+      },
+      "effect": {
+        "name": "the sabotaged generator",
+        "initial": "offline",
+        "success": "working",
+        "failure": "offline",
+        "visibility": "known"
+      }
+    },
+    {
+      "attempt": "Try to evade the second predator.",
+      "success": "The hero evades the second predator.",
+      "failure": "The second predator remains a threat."
+    },
+    {
+      "attempt": "Look for shelter from the whiteout.",
+      "success": "The hero finds shelter from the whiteout.",
+      "failure": "The hero does not find shelter from the whiteout."
+    },
+    {
+      "attempt": "Try to guide the stranded team to safety.",
+      "success": "The hero guides the team to safety.",
+      "failure": "The team remains stranded."
+    },
+    {
+      "attempt": "Try to calm the frightened crowd.",
+      "success": "The hero calms the crowd.",
+      "failure": "The crowd remains frightened."
+    },
+    {
+      "attempt": "Try to avoid the armed expedition.",
+      "success": "The hero avoids the armed expedition.",
+      "failure": "The armed expedition remains a complication."
+    }
+  ],
+  "approach_preferences": {
+    "searching the scene": "brawny",
+    "escape to safety": "brawny"
+  },
+  "approach_requirements": {
+    "hungry for blood": {
+      "mental": {
+        "feature": "the sabotaged generator",
+        "status": "working"
+      }
+    },
+    "escape to safety": {
+      "brawny": {
+        "feature": "a clear exit route",
+        "status": "located"
+      }
+    }
+  },
+  "twists": {
+    "12": "A tool or a task connected with the ice.",
+    "43": "A question of security or a possible solution.",
+    "46": "An electrical or engineering idea."
+  },
+  "approach_effects": {
+    "searching the scene": {
+      "brawny": {
+        "name": "a clear exit route",
+        "success": "located",
+        "failure": "not located",
+        "visibility": "known"
+      },
+      "crafty": {
+        "name": "physical evidence",
+        "success": "found",
+        "failure": "not found",
+        "visibility": "known"
+      }
+    }
+  }
+}

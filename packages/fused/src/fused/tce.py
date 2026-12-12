@@ -16,9 +16,11 @@ start: sentence+
          | "the" NAME "enters" "the" NAME "." -> enter
          | "the" NAME "attacks" "the" NAME "." -> attack
          | "the" NAME "attempts" "the" NAME "using" "the" NAME "." -> attempt
+         | "the" NAME "addresses" "the" NAME "using" "the" NAME "." -> address
+         | "the" NAME "faces" "the" NAME "using" "the" NAME "." -> face
 ?value: ESCAPED_STRING -> string
       | INT -> number
-ATTRIBUTE: "name" | "health" | "location" | "difficulty" | "status" | "failures" | "effort" | "resolve" | "round"
+ATTRIBUTE: "name" | "health" | "location" | "difficulty" | "status" | "failures" | "effort" | "resolve" | "karma" | "round" | "face" | "trait" | "style" | "concept" | "perk" | "quirk" | "visibility" | "source"
 NAME: /[a-z][a-z0-9_]*/
 %import common.ESCAPED_STRING
 %import common.INT
@@ -33,6 +35,7 @@ APPROACHES: dict[str, tuple[str, ...]] = {
     "mission": ("direct_action", "deception", "subterfuge", "diversion", "preparation", "teamwork"),
     "combat": ("shoot", "throw", "trap", "strike", "thrust", "flank"),
 }
+RESPONSE_APPROACHES = ("response", "agile", "brawny", "crafty", "melee", "ranged", "mental")
 _APPROACH_RELATION = tuple((target, method) for target, methods in APPROACHES.items() for method in methods)
 
 
@@ -68,6 +71,12 @@ class _Build(Transformer):
     def attempt(self, items):
         return Statement("attempt", str(items[0]), str(items[2]), str(items[1]))
 
+    def address(self, items):
+        return Statement("address", str(items[0]), str(items[2]), str(items[1]))
+
+    def face(self, items):
+        return Statement("face", str(items[0]), str(items[2]), str(items[1]))
+
     def start(self, items):
         return items
 
@@ -99,7 +108,7 @@ class World:
         for statement in statements:
             actor = entities.setdefault(statement.subject, {})
             if statement.op == "set":
-                if statement.key in {"health", "difficulty", "failures", "effort", "resolve", "round"}:
+                if statement.key in {"health", "difficulty", "failures", "effort", "resolve", "karma", "round", "face"}:
                     if not isinstance(statement.value, int) or statement.value < 0:
                         raise ValueError("numeric attributes must be nonnegative integers")
                 elif not isinstance(statement.value, str):
@@ -130,6 +139,20 @@ class World:
                     membero((statement.value, place), locations),
                 ):
                     raise ValueError("attempt requires an open target in the same location")
+            elif statement.op == "address":
+                target = entities.get(str(statement.value), {})
+                location = actor.get("location")
+                if statement.key not in RESPONSE_APPROACHES:
+                    raise ValueError("unknown response approach")
+                if target.get("status") != "active" or not location or location != target.get("location"):
+                    raise ValueError("response requires an active target in the same location")
+            elif statement.op == "face":
+                target = entities.get(str(statement.value), {})
+                location = actor.get("location")
+                if statement.key not in RESPONSE_APPROACHES[1:]:
+                    raise ValueError("unknown challenge approach")
+                if target.get("status") != "open" or not location or location != target.get("location"):
+                    raise ValueError("challenge requires an open target in the same location")
             elif statement.op == "attack":
                 target = entities.get(str(statement.value), {})
                 locations = tuple(

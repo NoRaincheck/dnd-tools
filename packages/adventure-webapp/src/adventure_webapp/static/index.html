@@ -16,6 +16,44 @@
 </header>
 <main class="wrap">
 
+  <section id="campaign-setup">
+    <h2>Run a campaign automatically</h2>
+    <p class="small muted">Choose an adventure and a character. The game resolves choices and challenges, then shows the events.</p>
+    <div class="controls">
+      <label>Adventure <select id="campaign-kind"><option value="dead-of-winter">Dead of Winter</option><option value="goblin-gangsters">Goblin Gangsters</option></select></label>
+      <label>Name <input id="campaign-name" placeholder="Optional name" style="width:130px"></label>
+      <label>Trait <select id="campaign-trait"><option value="agile">Agile</option><option value="brawny">Brawny</option><option value="crafty">Crafty</option></select></label>
+      <label id="campaign-style-label">Style <select id="campaign-style"><option value="ranged">Ranged</option><option value="melee">Melee</option><option value="mental">Mental</option></select></label>
+      <label>Seed <input id="campaign-seed" type="number" value="42" style="width:90px"></label>
+    </div>
+    <div class="controls">
+      <label class="small"><input type="checkbox" id="campaign-complications" checked> Address complications</label>
+      <label class="small"><input type="checkbox" id="campaign-benefits"> Use earned advantages</label>
+      <label class="small">Optional flavour file <input id="campaign-flavor" type="file" accept="application/json,.json"></label>
+      <button id="btn-campaign" type="button">Run campaign</button>
+    </div>
+    <details id="winter-rulings">
+      <summary>Dead of Winter concept rulings</summary>
+      <p class="small muted">Select challenges that fall completely outside the character's concept. Each loses one die. Hold Ctrl or Command to select more than one.</p>
+      <div class="controls"><label>Outside concept <select id="winter-outside" multiple size="5"></select></label></div>
+      <p id="winter-challenge-error" class="small" role="status"></p>
+    </details>
+    <details id="campaign-rulings" style="display:none">
+      <summary>Goblin action rulings</summary>
+      <p class="small muted">Select actions that match the trait, fall outside the concept, or are dangerous. Hold Ctrl or Command to select more than one. Unselected actions use two dice and do not cost resolve on failure.</p>
+      <div class="controls">
+        <label>Difficulty <select id="campaign-difficulty"><option value="4">Easy (4)</option><option value="5" selected>Standard (5)</option><option value="6">Hard (6)</option></select></label>
+        <label>Matches trait <select id="campaign-matching" multiple size="5"></select></label>
+        <label>Outside concept <select id="campaign-outside" multiple size="5"></select></label>
+        <label>Dangerous <select id="campaign-dangerous" multiple size="5"></select></label>
+      </div>
+      <p id="campaign-method-error" class="small" role="status"></p>
+    </details>
+    <p id="campaign-help" class="small muted">The chosen trait and style affect the Dead of Winter dice pool.</p>
+    <p id="campaign-error" class="small" role="alert" style="color:#991b1b"></p>
+    <div id="campaign-result" aria-live="polite"></div>
+  </section>
+
   <section id="setup">
     <h2>Start a scene <span class="pill" id="setup-pill">pick a template</span></h2>
     <div class="controls">
@@ -86,6 +124,6 @@
   </section>
 
 </main>
-<script src="/static/app.js?v=3"></script>
+<script src="/static/app.js?v=7"></script>
 </body>
 </html>

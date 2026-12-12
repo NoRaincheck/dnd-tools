@@ -6,6 +6,8 @@ from typing import Any
 
 from fused.tce import World
 
+from .tricube import Challenge, resolve_challenge, roll_dice
+
 FEATURES = {
     "lookout": "a goblin lookout",
     "undergrowth": "undergrowth beside the road",
@@ -78,10 +80,12 @@ def roll(world: World, rng: random.Random) -> dict[str, Any]:
     """Two baseline dice; one effort per die meeting this phase's difficulty."""
     combat = world.entities["combat"]
     difficulty = 4 if combat["round"] == 1 else 5
-    dice = [rng.randint(1, 6) for _ in range(2)]
-    successes = sum(die >= difficulty for die in dice)
-    critical_failure = all(die == 1 for die in dice)
-    lost = 0 if successes else (2 if critical_failure else 1)
+    challenge = Challenge(difficulty, dangerous=True)
+    result = resolve_challenge(challenge, roll_dice(challenge, rng))
+    dice = list(result.dice)
+    successes = result.successes
+    critical_failure = result.critical_failure
+    lost = result.resolve_lost
     return {
         "valid": True,
         "rolls": dice,

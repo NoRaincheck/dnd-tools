@@ -8,6 +8,72 @@ from adventure_webapp.engine import AdventureEngine
 from adventure_webapp.oracle import create_oracle, interpret_action
 
 
+def test_authored_interaction_effects_drive_later_choices_and_replay():
+    import json
+    from pathlib import Path
+
+    flavor = json.loads(Path("packages/adventure-webapp/examples/mission-noir.json").read_text())
+    oracle = create_oracle("goblin-gangsters", 42, "Goblin", "", "", "", flavor)
+    records = oracle.proposal()["obvious"]
+    assert records.endswith("using the records.")
+    oracle.resolve(records, "failure", False)
+    feature = oracle.world.entities["feature_interaction_lead_records"]
+    assert feature["status"] == "not identified"
+    assert feature["visibility"] == "known"
+    source = feature["source"]
+    assert isinstance(source, str)
+    assert oracle.journal[int(source.split(":")[1]) - 1] == records
+    assert records in oracle.proposal().values()
+    oracle.resolve(records, "success", False)
+    assert oracle.world.entities["feature_interaction_lead_records"]["status"] == "identified"
+    source = oracle.world.entities["feature_interaction_lead_records"]["source"]
+    assert isinstance(source, str)
+    assert oracle.journal[int(source.split(":")[1]) - 1] == records
+    oracle.resolve(oracle.proposal()["obvious"], "success", False)
+    assert oracle.stage_index == 2
+    offered = set(oracle._commands().values())
+    for _ in range(6):
+        if any(command.endswith("using the teamwork.") for command in offered):
+            break
+        oracle.resolve(oracle.proposal()["obvious"], "failure", False)
+        offered.update(oracle._commands().values())
+    assert any(command.endswith("using the teamwork.") for command in offered)
+    replayed = World()
+    replayed.execute(parse(oracle.initial_tce))
+    for line in oracle.journal:
+        replayed.execute(parse(line))
+    assert replayed.entities == oracle.world.entities
+
+
+def test_interaction_effect_does_not_invent_unconfigured_partial_result():
+    import json
+    from pathlib import Path
+
+    flavor = json.loads(Path("packages/adventure-webapp/examples/mission-noir.json").read_text())
+    oracle = create_oracle("goblin-gangsters", 42, "Goblin", "", "", "", flavor)
+    oracle.resolve(oracle.proposal()["obvious"], "partial", False)
+    assert "feature_interaction_lead_records" not in oracle.world.entities
+
+
+@pytest.mark.parametrize(
+    "effect",
+    [
+        {"name": "file"},
+        {"name": "file", "success": "found", "failure": ""},
+        {"name": "file", "success": "found", "failure": "missing", "visibility": "secret"},
+        {"name": "file", "success": "found", "failure": "missing", "other": "value"},
+    ],
+)
+def test_interaction_effect_rejects_invalid_configuration(effect):
+    import json
+    from pathlib import Path
+
+    flavor = json.loads(Path("packages/adventure-webapp/examples/mission-noir.json").read_text())
+    flavor["interactions"]["lead"][0]["effect"] = effect
+    with pytest.raises(ValueError):
+        create_oracle("goblin-gangsters", 42, "Goblin", "", "", "", flavor)
+
+
 def test_oracle_checks_options_and_reacts_to_outcome():
     oracle = create_oracle("veiled-archive", 42, "Elaria", "recover Wyldfyre", "archive", "rivals")
     first = oracle.proposal()
@@ -30,6 +96,36 @@ def test_oracle_checks_options_and_reacts_to_outcome():
     assert oracle.stage_index == 3
     with pytest.raises(ValueError, match="already resolved"):
         oracle.proposal()
+
+
+def test_mission_flavor_configures_action_table_and_type_interpretation():
+    from adventure_webapp.oracle import validate_mission_flavor
+
+    flavor = {
+        "targets": [
+            {"text": f"target-{i}", "type": kind} for i, kind in enumerate(("information", "person", "goods") * 2)
+        ],
+        "places": [f"place-{i}" for i in range(6)],
+        "complications": [f"complication-{i}" for i in range(6)],
+        "actions": [
+            {"text": f"action-{i}", "verbs": {kind: f"verb-{i}-{kind}" for kind in ("information", "person", "goods")}}
+            for i in range(6)
+        ],
+    }
+    seen = set()
+    for seed in range(150):
+        oracle = create_oracle("goblin-gangsters", seed, "Goblin", "", "", "", flavor)
+        setup = oracle.setup
+        action, target = setup["faces"][:2]
+        kind = flavor["targets"][target - 1]["type"]
+        assert setup["action"] == f"action-{action - 1}"
+        assert setup["objective"] == f"verb-{action - 1}-{kind} target-{target - 1}"
+        assert oracle.world.entities["mission"]["name"] == setup["objective"]
+        seen.add((action, kind))
+    assert len(seen) == 18
+    for invalid in ([], [{"text": "a", "verbs": {}}] * 6, [{"text": "", "verbs": {}}] * 6):
+        with pytest.raises(ValueError):
+            validate_mission_flavor({**flavor, "actions": invalid})
 
 
 def test_playthrough_log_replays_controlled_state(tmp_path):
@@ -230,3 +326,304 @@ def test_cli_exports_json_and_writes_bundle(tmp_path):
     )
     assert json.loads(output.read_text())["tce"]["journal"]
     assert (bundle / "events.jsonl").exists()
+
+
+def test_configurable_mission_flavor_drives_tce_and_api():
+    flavor = {
+        "targets": [{"text": f"target {i}", "type": "person"} for i in range(6)],
+        "places": [f"place {i}" for i in range(6)],
+        "complications": [f"problem {i}" for i in range(6)],
+    }
+    client = TestClient(app)
+    response = client.post("/api/games", json={"template_id": "goblin-gangsters", "seed": 42, "mission_flavor": flavor})
+    assert response.status_code == 200
+    game = response.json()
+    setup = game["tce"]["setup"]
+    assert setup["faces"] == [6, 1, 1, 6]
+    assert setup["target_type"] == "person"
+    assert setup["objective"] == "frame target 0"
+    assert setup["location"] == "place 0"
+    assert setup["complication"] == "problem 5"
+    assert setup["flavor"] == flavor
+    assert game["tce"]["world"]["mission"]["name"] == setup["objective"]
+    result = client.post(f"/api/games/{game['game_id']}/choose", json={"pick": "obvious"})
+    assert result.status_code == 200
+    assert result.json()["turn"]["tce"]
+    invalid = {**flavor, "targets": [{"text": "unknown", "type": "artifact"}] * 6}
+    response = client.post("/api/games", json={"template_id": "goblin-gangsters", "mission_flavor": invalid})
+    assert response.status_code == 400
+    assert "target text" in response.json()["detail"]
+    response = client.post("/api/games", json={"template_id": "veiled-archive", "mission_flavor": flavor})
+    assert response.status_code == 400
+
+
+def test_successful_preparation_does_not_tick_clock_or_complete_mission(monkeypatch):
+    engine = AdventureEngine()
+    game = engine.create_game(template_id="goblin-gangsters", seed=42, oracle_mode="tce", segments=1)
+    oracle = game.oracle
+    assert oracle is not None
+    oracle.world.execute(
+        parse(
+            'The lead has status "resolved". The obstacle has status "resolved". '
+            'The mission has status "open". The mission has failures 2.'
+        )
+    )
+    game.turns.clear()
+    turn = engine._ensure_next_turn(game)
+    assert turn is not None and "preparation" in turn.choices["odd"]
+    calls = []
+
+    def roll(actor, clock=None):
+        calls.append(clock)
+        return {"valid": True, "outcome": "success", "ticks": 2, "consequence": [], "rolls": [6]}
+
+    monkeypatch.setattr(game.fstate, "action_roll", roll)
+    result = engine.resolve_pick(game.game_id, "odd")
+    assert calls == [None]
+    assert result["clock"]["ticks"] == 0
+    assert result["turn"]["roll"]["ticks"] == 0
+    assert not result["completed"]
+    assert oracle.world.entities["mission"]["status"] == "open"
+    assert oracle.world.entities["preparation"]["status"] == "ready"
+    assert result["turn"]["tce"][-1] == 'The preparation has status "ready".'
+
+
+def test_preparation_cannot_finish_even_when_clock_was_already_full():
+    oracle = create_oracle("goblin-gangsters", 42, "hero", "objective", "city", "rivals")
+    oracle.world.execute(
+        parse(
+            'The lead has status "resolved". The obstacle has status "resolved". '
+            'The mission has status "open". The mission has failures 2.'
+        )
+    )
+    preparation = oracle.proposal()["odd"]
+    oracle.resolve(preparation, "success", True)
+    assert oracle.world.entities["mission"]["status"] == "open"
+    assert oracle.world.entities["preparation"]["status"] == "ready"
+
+
+def test_mission_flavor_configures_supported_interactions_and_tracks_descriptions():
+    import json
+    from pathlib import Path
+
+    flavor = json.loads(Path("packages/adventure-webapp/examples/mission-noir.json").read_text())
+    oracle = create_oracle("goblin-gangsters", 42, "hero", "objective", "city", "rivals", flavor)
+    first = oracle.proposal()
+    assert first["obvious"].endswith("using the records.")
+    assert "newspaper files" in first["descriptions"]["obvious"]
+    assert "plant a stolen ledger" in first["descriptions"]["obvious"]
+    oracle.resolve(first["obvious"], "success", False)
+    second = oracle.proposal()
+    oracle.resolve(second["obvious"], "success", False)
+    mission = oracle.proposal()
+    assert "preparation" in mission["odd"]
+    assert "before attempting" in mission["descriptions"]["odd"]
+    oracle.resolve(mission["odd"], "success", True)
+    after = oracle.proposal()
+    assert "deception" in after["obvious"]
+    assert "cover story" in after["descriptions"]["obvious"]
+    assert oracle.world.entities["mission"]["status"] == "open"
+
+
+def test_mission_interaction_configuration_rejects_unsupported_or_duplicate_methods():
+    from adventure_webapp.oracle import validate_mission_flavor
+
+    flavor = {
+        "targets": [{"text": "person", "type": "person"}] * 6,
+        "places": ["place"] * 6,
+        "complications": ["complication"] * 6,
+    }
+    with pytest.raises(ValueError, match="unsupported or duplicate"):
+        validate_mission_flavor(
+            {
+                **flavor,
+                "interactions": {
+                    "lead": [
+                        {"method": "magic", "description": "use magic"},
+                        {"method": "records", "description": "use records"},
+                        {"method": "contacts", "description": "ask contacts"},
+                    ]
+                },
+            }
+        )
+    with pytest.raises(ValueError, match="unsupported or duplicate"):
+        validate_mission_flavor(
+            {
+                **flavor,
+                "interactions": {
+                    "lead": [
+                        {"method": "records", "description": "use records"},
+                        {"method": "records", "description": "read again"},
+                        {"method": "contacts", "description": "ask contacts"},
+                    ]
+                },
+            }
+        )
+
+
+def test_default_description_matches_command_after_preparation():
+    oracle = create_oracle("goblin-gangsters", 42, "hero", "objective", "city", "rivals")
+    oracle.world.execute(
+        parse(
+            'The lead has status "resolved". The obstacle has status "resolved". '
+            'The mission has status "open". The mission has failures 2.'
+        )
+    )
+    oracle.resolve(oracle.proposal()["odd"], "success", True)
+    proposal = oracle.proposal()
+    assert "diversion" in proposal["obvious"]
+    assert "diversion" in proposal["descriptions"]["obvious"]
+    assert "preparation" in proposal["option"]
+    assert "Prepare" in proposal["descriptions"]["option"]
+
+
+@pytest.mark.parametrize("require_clear_route", [False, True])
+def test_feature_precondition_controls_options_and_rejects_stale_choice(require_clear_route: bool):
+    import json
+    from pathlib import Path
+
+    from adventure_webapp.response_effects import initial_effect, outcome_effect
+
+    flavor = json.loads(Path("packages/adventure-webapp/examples/mission-noir.json").read_text())
+    if require_clear_route:
+        diversion = next(entry for entry in flavor["interactions"]["mission"] if entry["method"] == "diversion")
+        diversion["requires"] = [diversion["requires"], {"feature": "a spare passage", "status": "clear"}]
+    oracle = create_oracle("goblin-gangsters", 42, "hero", "objective", "city", "rivals", flavor)
+    oracle.world.execute(
+        parse(
+            'The lead has status "resolved". The obstacle has status "resolved". '
+            'The mission has status "open". The mission has failures 1.'
+        )
+    )
+
+    def choices():
+        proposal = oracle.proposal()
+        return [proposal[key] for key in ("obvious", "option", "odd")]
+
+    assert not any("diversion" in command for command in choices())
+    response = flavor["responses"][3]
+    oracle.world.execute(parse(" ".join(initial_effect("complication_1", response, "a railway station"))))
+    assert not any("diversion" in command for command in choices())
+    oracle.world.execute(parse(" ".join(outcome_effect("complication_1", response, True, oracle.world.entities))))
+    if require_clear_route:
+        assert not any("diversion" in command for command in choices())
+        oracle.world.execute(
+            parse(
+                'The feature_passage has name "a spare passage". The feature_passage has status "clear". '
+                'The feature_passage has location "a railway station". The feature_passage has visibility "known".'
+            )
+        )
+    command = next(command for command in choices() if "diversion" in command)
+    oracle.validate_pick(command)
+    oracle.world.execute(parse('The feature_1 has location "a distant roof".'))
+    assert not any("diversion" in option for option in choices())
+    with pytest.raises(ValueError, match="current oracle option"):
+        oracle.validate_pick(command)
+    oracle.world.execute(parse('The feature_1 has location "a railway station".'))
+    assert command in choices()
+    oracle.world.execute(parse('The hero has location "".'))
+    assert not any("diversion" in option for option in oracle._commands().values())
+    with pytest.raises(ValueError, match="same location"):
+        oracle.proposal()
+    oracle.world.execute(parse('The hero has location "a railway station".'))
+    oracle.world.execute(parse('The feature_1 has status "blocked".'))
+    with pytest.raises(ValueError, match="current oracle option"):
+        oracle.validate_pick(command)
+
+
+def test_conditional_interactions_need_valid_conditions_and_unconditional_choices():
+    from adventure_webapp.oracle import validate_mission_flavor
+
+    data = {
+        "targets": [{"text": "witness", "type": "person"}] * 6,
+        "places": ["street"] * 6,
+        "complications": ["problem"] * 6,
+    }
+    entries = [{"method": method, "description": method} for method in ("contacts", "records", "surveillance")]
+    conditional = {"method": "witnesses", "description": "ask", "requires": {"feature": "device", "status": "working"}}
+    validate_mission_flavor({**data, "interactions": {"lead": [*entries, conditional]}})
+    with pytest.raises(ValueError, match="three unconditional"):
+        validate_mission_flavor({**data, "interactions": {"lead": [*entries[:2], conditional]}})
+    with pytest.raises(ValueError, match="feature name and status"):
+        validate_mission_flavor(
+            {**data, "interactions": {"lead": [*entries, {**conditional, "requires": {"status": "working"}}]}}
+        )
+
+
+def test_hidden_feature_never_unlocks_a_player_facing_conditional_choice():
+    import json
+    from pathlib import Path
+
+    flavor = json.loads(Path("packages/adventure-webapp/examples/mission-noir.json").read_text())
+    oracle = create_oracle("goblin-gangsters", 42, "hero", "objective", "city", "rivals", flavor)
+    oracle.world.execute(
+        parse(
+            'The lead has status "resolved". The obstacle has status "resolved". '
+            'The mission has status "open". The mission has failures 1. '
+            'The feature_1 has name "a route through the blackout". '
+            'The feature_1 has status "found". The feature_1 has location "a railway station". '
+            'The feature_1 has visibility "hidden".'
+        )
+    )
+
+    def commands():
+        proposal = oracle.proposal()
+        return [proposal[key] for key in ("obvious", "option", "odd")]
+
+    assert not any("diversion" in command for command in commands())
+    oracle.world.execute(parse('The feature_1 has visibility "known".'))
+    command = next(command for command in commands() if "diversion" in command)
+    oracle.validate_pick(command)
+    oracle.world.execute(parse('The feature_1 has visibility "hidden".'))
+    with pytest.raises(ValueError, match="current oracle option"):
+        oracle.validate_pick(command)
+
+
+def test_feature_visibility_requires_explicit_reveal_and_replays():
+    from typing import Any
+
+    from adventure_webapp.response_effects import initial_effect, outcome_effect, validate_response
+
+    response: dict[str, Any] = {
+        "attempt": "Try.",
+        "success": "It works.",
+        "failure": "It fails.",
+        "effect": {"name": "device", "initial": "broken", "success": "working", "failure": "broken"},
+    }
+    validate_response(response)
+    world = World()
+    world.execute(parse(" ".join(initial_effect("complication_1", response, "a tourist hotspot"))))
+    assert world.entities["feature_1"]["visibility"] == "hidden"
+    world.execute(parse(" ".join(outcome_effect("complication_1", response, True, world.entities))))
+    assert world.entities["feature_1"]["visibility"] == "hidden"
+    response = {**response, "effect": {**response["effect"], "reveal_on_success": True}}
+    world.execute(parse(" ".join(outcome_effect("complication_1", response, False, world.entities))))
+    assert world.entities["feature_1"]["visibility"] == "hidden"
+    world.execute(parse(" ".join(outcome_effect("complication_1", response, True, world.entities))))
+    assert world.entities["feature_1"]["visibility"] == "known"
+    with pytest.raises(ValueError, match="visibility"):
+        validate_response({**response, "effect": {**response["effect"], "visibility": "sometimes"}})
+    with pytest.raises(TypeError, match="boolean"):
+        validate_response({**response, "effect": {**response["effect"], "reveal_on_success": "yes"}})
+
+
+def test_known_feature_context_excludes_hidden_missing_and_distant_facts():
+    from adventure_webapp.response_effects import known_features
+
+    world = World()
+    world.execute(
+        parse(
+            'The hero has location "street". '
+            'The feature_1 has name "route". The feature_1 has status "found". '
+            'The feature_1 has location "street". The feature_1 has visibility "known". '
+            'The feature_2 has name "secret". The feature_2 has status "open". '
+            'The feature_2 has location "street". The feature_2 has visibility "hidden". '
+            'The feature_3 has name "roof". The feature_3 has status "open". '
+            'The feature_3 has location "roof". The feature_3 has visibility "known". '
+            'The feature_4 has name "incomplete". The feature_4 has location "street". '
+            'The feature_4 has visibility "known".'
+        )
+    )
+    assert known_features(world.entities) == [{"entity": "feature_1", "name": "route", "status": "found"}]
+    world.execute(parse('The hero has location "".'))
+    assert known_features(world.entities) == []
