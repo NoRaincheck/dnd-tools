@@ -143,9 +143,9 @@ def main() -> None:
     )
     d.add_argument("--no-triple-o", action="store_true", help="Disable Triple-O creativity harness")
     d.add_argument("--save", type=str, default="")
-    d.add_argument("--use-llm", action="store_true", help="Use Tau LLM (requires LMStudio at :1234)")
-    d.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
-    d.add_argument("--model", default="qwen3.6-35b-a3b-mtp")
+    d.add_argument("--use-llm", action="store_true", help="Use Tau LLM (requires LMStudio at :8888)")
+    d.add_argument("--base-url", default="http://127.0.0.1:8888/v1")
+    d.add_argument("--model", default="LiquidAI/LFM3-1.7B-GGUF")
 
     d2 = sub.add_parser("validate", help="Validate canonical event log")
     d2.add_argument("--log", type=str, default="knowledge/fused-demo/events.jsonl")

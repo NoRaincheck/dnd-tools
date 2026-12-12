@@ -79,9 +79,9 @@ def main() -> None:
 
     d = sub.add_parser("demo", help="Propose→roll→spark creativity demo (heuristic by default, --use-llm for Tau)")
     d.add_argument("--seed", type=int, default=42)
-    d.add_argument("--use-llm", action="store_true", help="use LMStudio :1234")
-    d.add_argument("--model", type=str, default="qwen3.6-35b-a3b-mtp")
-    d.add_argument("--base-url", type=str, default="http://127.0.0.1:1234/v1")
+    d.add_argument("--use-llm", action="store_true", help="use LMStudio :8888")
+    d.add_argument("--model", type=str, default="LiquidAI/LFM3-1.7B-GGUF")
+    d.add_argument("--base-url", type=str, default="http://127.0.0.1:8888/v1")
     d.set_defaults(func=cmd_demo)
 
     s = sub.add_parser("spark", help="Roll spark tables")

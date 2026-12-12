@@ -103,8 +103,8 @@ def main():
         action="store_true",
         help="Use Tau LLM (LMStudio/OpenAI-compatible) instead of heuristic",
     )
-    p_demo.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
-    p_demo.add_argument("--model", default="qwen3.6-35b-a3b-mtp")
+    p_demo.add_argument("--base-url", default="http://127.0.0.1:8888/v1")
+    p_demo.add_argument("--model", default="LiquidAI/LFM3-1.7B-GGUF")
     p_demo.add_argument("--save", type=str, default="")
     p_demo.add_argument("--format", choices=["text", "markdown", "html"], default="text")
     p_demo.add_argument("--out", type=str, default="", help="output file for --format html/markdown")
@@ -116,8 +116,8 @@ def main():
     p_run = sub.add_parser("run-scenario", help="Run a scenario file")
     p_run.add_argument("path", type=str)
     p_run.add_argument("--use-llm", action="store_true", help="Use Tau LLM instead of heuristic")
-    p_run.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
-    p_run.add_argument("--model", default="qwen3.6-35b-a3b-mtp")
+    p_run.add_argument("--base-url", default="http://127.0.0.1:8888/v1")
+    p_run.add_argument("--model", default="LiquidAI/LFM3-1.7B-GGUF")
     p_run.add_argument("--turns", type=int, default=10)
     p_run.add_argument("--format", choices=["text", "markdown", "html"], default="text")
     p_run.add_argument("--out", type=str, default="", help="output file for --format html/markdown")
@@ -125,8 +125,8 @@ def main():
     p_eval = sub.add_parser("eval", help="Evaluate all scenarios in a dir (heuristic or LLM)")
     p_eval.add_argument("scenarios_dir", type=str, help="dir containing scenario_*.json")
     p_eval.add_argument("--use-llm", action="store_true", help="Use Tau LLM")
-    p_eval.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
-    p_eval.add_argument("--model", default="qwen3.6-35b-a3b-mtp")
+    p_eval.add_argument("--base-url", default="http://127.0.0.1:8888/v1")
+    p_eval.add_argument("--model", default="LiquidAI/LFM3-1.7B-GGUF")
     p_eval.add_argument("--turns", type=int, default=10)
     p_eval.add_argument("--out", type=str, default="")
 

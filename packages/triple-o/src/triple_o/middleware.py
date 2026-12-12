@@ -31,7 +31,7 @@ except Exception:  # pragma: no cover
     _TAU_AVAILABLE = False
 
 
-def make_triple_o_provider(base_url: str = "http://127.0.0.1:1234/v1", api_key: str = "lm-studio"):
+def make_triple_o_provider(base_url: str = "http://127.0.0.1:8888/v1", api_key: str = "lm-studio"):
     if not _TAU_AVAILABLE:
         raise RuntimeError("tau-ai not installed — `uv add tau-ai`")
     cfg = OpenAICompatibleConfig(api_key=api_key, base_url=base_url.rstrip("/"), timeout_seconds=60.0, max_retries=1)

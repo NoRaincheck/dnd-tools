@@ -420,13 +420,13 @@ class Simulation:
 
                 # llm is TauLLM holding provider + model
                 provider = getattr(self.llm, "provider", None) or getattr(self.llm, "_provider", None)
-                model = getattr(self.llm, "model", "qwen3.6-35b-a3b-mtp")
+                model = getattr(self.llm, "model", "LiquidAI/LFM3-1.7B-GGUF")
                 if provider is None:
                     # fallback to constructing provider from base_url if llm was bare
                     from .agents import make_tau_provider
 
                     provider = make_tau_provider(
-                        getattr(self.llm, "base_url", "http://127.0.0.1:1234/v1"),
+                        getattr(self.llm, "base_url", "http://127.0.0.1:8888/v1"),
                         getattr(self.llm, "api_key", "lm-studio"),
                     )
                 line = run_tau_player_turn_sync(

@@ -3,9 +3,9 @@
 See ``src/triple_o/core.py`` (engine), ``tools.py`` (typed tools),
 ``middleware.py`` (Tau harness), ``spark.py`` (spark tables) and ``cli.py``.
 
-Verified 2026-09-08 (LMStudio :1234, qwen3.6-35b-a3b-mtp + tiel-coder-35b-a3b-mtp via tau-ai/tau_agent):
+Verified 2026-09-08 (LMStudio :8888, LiquidAI/LFM3-1.7B-GGUF + tiel-coder-35b-a3b-mtp via tau-ai/tau_agent):
 
->>> triple-o demo --seed 42 --use-llm --model qwen3.6-35b-a3b-mtp
+>>> triple-o demo --seed 42 --use-llm --model LiquidAI/LFM3-1.7B-GGUF
 --- Lyra ---
 Situation: Goblin horde blocks the gate; party must breach
 Chosen: {'character': 'Lyra', 'situation': 'Goblin horde blocks the gate; party must breach', 'traits': ['keen eye', 'reckless'], 'roll': 1, 'rolls': [1], 'category': 'odd', 'choice': 'Feign surrender or stumble forward to get close, then unleash a surprise attack.', 'proposal': {'obvious': 'Charge straight into the fray...', 'option': 'Scan the perimeter...', 'odd': 'Feign surrender...'}}

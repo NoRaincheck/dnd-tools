@@ -12,7 +12,7 @@ This script is the canonical example for the workspace. It shows:
 Run:
     uv sync
     uv run python scripts/full_campaign.py --seed 42 --turns 5
-    uv run python scripts/full_campaign.py --seed 42 --turns 5 --use-llm --model qwen3.6-35b-a3b-mtp
+    uv run python scripts/full_campaign.py --seed 42 --turns 5 --use-llm --model LiquidAI/LFM3-1.7B-GGUF
     uv run python scripts/full_campaign.py --help
 
 The output below is the actual transcript from `uv run python scripts/full_campaign.py --seed 42 --turns 5`
@@ -88,8 +88,8 @@ Combat ended after 5 turns. Deaths: {'log': []}
 [done] 2 encounters simulated, campaign_meta={'seed': 42, 'encounters': 1} final_round=1
 ```
 
-With `--use-llm` and a live tau-ai endpoint (LMStudio at http://127.0.0.1:1234/v1),
-the same flow prints `[tau] provider http://127.0.0.1:1234/v1 model=qwen3.6-35b-a3b-mtp`
+With `--use-llm` and a live tau-ai endpoint (LMStudio at http://127.0.0.1:8888/v1),
+the same flow prints `[tau] provider http://127.0.0.1:8888/v1 model=LiquidAI/LFM3-1.7B-GGUF`
 and each `--- Player Turn:` line is LLM-generated via `tau_agent.AgentHarness`
 (`_tools_to_agent_tools` → `AgentTool(roll_attack, move_player, …)` → `AgentHarness.prompt()`),
 still ending in `<DM/>` and logged to `tool_trace` identically. If the endpoint is down,
@@ -173,9 +173,9 @@ def main() -> None:
     parser.add_argument("--turns", type=int, default=5, help="max turns per encounter")
     parser.add_argument("--use-llm", action="store_true", help="try tau-ai LLM (fallback to heuristic)")
     parser.add_argument(
-        "--base-url", type=str, default="http://127.0.0.1:1234/v1", help="tau OpenAI-compatible base url"
+        "--base-url", type=str, default="http://127.0.0.1:8888/v1", help="tau OpenAI-compatible base url"
     )
-    parser.add_argument("--model", type=str, default="qwen3.6-35b-a3b-mtp", help="model id for tau provider")
+    parser.add_argument("--model", type=str, default="LiquidAI/LFM3-1.7B-GGUF", help="model id for tau provider")
     parser.add_argument("--save", type=str, default="", help="save campaign json to path")
     args = parser.parse_args()
 

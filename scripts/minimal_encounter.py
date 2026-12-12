@@ -56,8 +56,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--turns", type=int, default=5)
     parser.add_argument("--use-llm", action="store_true", help="try tau-ai LLM (fallback to heuristic)")
-    parser.add_argument("--base-url", type=str, default="http://127.0.0.1:1234/v1")
-    parser.add_argument("--model", type=str, default="qwen3.6-35b-a3b-mtp")
+    parser.add_argument("--base-url", type=str, default="http://127.0.0.1:8888/v1")
+    parser.add_argument("--model", type=str, default="LiquidAI/LFM3-1.7B-GGUF")
     args = parser.parse_args()
 
     random.seed(args.seed)

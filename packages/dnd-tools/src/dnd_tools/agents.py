@@ -35,7 +35,7 @@ except Exception:  # pragma: no cover
 # ---------------------------------------------------------------------------
 
 
-def make_tau_provider(base_url: str = "http://127.0.0.1:1234/v1", api_key: str = "lm-studio"):
+def make_tau_provider(base_url: str = "http://127.0.0.1:8888/v1", api_key: str = "lm-studio"):
     """Create an OpenAI-compatible Tau provider for LMStudio or any compatible endpoint."""
     if not _TAU_AVAILABLE:
         raise RuntimeError("tau-ai not installed — run `uv add tau-ai`")
@@ -264,8 +264,8 @@ class TauLLM:
 
     def __init__(
         self,
-        base_url: str = "http://127.0.0.1:1234/v1",
-        model: str = "qwen3.6-35b-a3b-mtp",
+        base_url: str = "http://127.0.0.1:8888/v1",
+        model: str = "LiquidAI/LFM3-1.7B-GGUF",
         api_key: str = "lm-studio",
     ):
         self.base_url = base_url
